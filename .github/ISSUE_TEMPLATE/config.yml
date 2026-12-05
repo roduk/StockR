@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/roduk/StockR/security/advisories/new
+    about: Please report security problems privately, here or by email to security@rod.ac. Never in a public issue.
+  - name: Ask a question
+    url: https://github.com/roduk/StockR/discussions
+    about: Questions about installing or using StockR.

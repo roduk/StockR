@@ -1,0 +1,129 @@
+// StockR stylesheet for the sign-in screens: sign in, password reset,
+// two-factor and invites. It loads after app.scss, which supplies the tokens,
+// type, buttons and fields; this file only lays out the card.
+
+// The one breakpoint these screens use, kept here so the file stands alone.
+$narrow: 760px;
+
+@mixin below($width) {
+  @media (max-width: ($width - 0.02px)) {
+    @content;
+  }
+}
+
+// One centred card on the canvas. Every auth page swaps the card's contents.
+
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  place-items: center;
+  padding: 40px 20px;
+  background: var(--color-canvas);
+
+  @include below($narrow) {
+    padding: 0;
+    place-items: stretch;
+  }
+}
+
+.auth-card {
+  width: 520px;
+  max-width: 100%;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding: 48px 64px;
+  background: var(--color-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+
+  @include below($narrow) {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 40px 24px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.auth-brand {
+  font-size: 17px;
+  margin-bottom: 34px;
+  padding: 0;
+}
+
+.auth-back {
+  justify-self: start;
+  margin-bottom: 26px;
+}
+
+.auth-title {
+  font-size: 26px;
+  margin: 0 0 6px;
+}
+
+.auth-lead {
+  font-size: var(--text-base);
+  color: var(--color-text-dim);
+  margin: 0 0 24px;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 20px;
+  font-size: var(--text-base);
+}
+
+.auth-foot {
+  font-size: var(--text-sm);
+  color: var(--color-text-dim);
+  margin: 22px 0 0;
+  text-align: center;
+}
+
+.auth-aside {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: var(--text-sm);
+  color: var(--color-text-dim);
+}
+
+.auth-notice {
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 14px 16px;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+
+  > .icon {
+    color: var(--color-accent);
+    margin-top: 1px;
+  }
+}
+
+.auth-notice-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.auth-notice-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-dim);
+}
+
+.auth-gap {
+  margin-bottom: 16px;
+}
+
+.auth-gap-large {
+  margin-bottom: 26px;
+}

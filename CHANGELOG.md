@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to StockR are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and StockR uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html):
+
+- **Major** (2.0.0): changes that need manual steps when upgrading, or that
+  remove or change something people rely on, including the API.
+- **Minor** (1.1.0): new features, and database migrations that run on their
+  own.
+- **Patch** (1.0.1): bug and security fixes only.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-05
+
+The first public release.
+
+### Stock
+- Check in, check out and move stock between sites, rooms, shelves and
+  containers, with a place picker and "put every line on".
+- Stock checks one shelf at a time, booking the differences.
+- Low stock levels, a Low stock page, out of stock emails and a daily
+  summary per site.
+- Movement Log with filters, CSV export and undo for admins.
+
+### Items
+- Item types with a custom field library, per-type field lists, field
+  groups and show-when rules.
+- Manufacturers, photos (including paste from the clipboard), generated
+  SKUs, duplicate, CSV import and export.
+- Printable Code 128 labels for items, shelves and containers.
+
+### Cables and optics
+- Cables counted per shelf by kind, length, colour and connector.
+- Optics tracked by serial, with add, remove, move and shelf stock checks.
+- Editable lists for cable kinds, connectors, colours, form factors, speeds
+  and reaches.
+
+### Scanning
+- Camera scanning in the browser on every page, with a WebAssembly fallback
+  for browsers without `BarcodeDetector`.
+- `STOCKR_BARCODES=false` turns barcodes off everywhere.
+
+### People and access
+- Invite-only accounts with admin, stock manager and staff roles, limited
+  by site.
+- Two-factor sign-in, or LDAP / Active Directory sign-in.
+- Names are kept on every record after a user is deleted.
+
+### Other
+- Light and dark themes and a responsive layout for phones.
+- Unsaved work on long forms is kept in the browser.
+- Search through Meilisearch, with a database fallback.
+- App-wide settings page for admins.
+- JSON API for syncing items and stock with another system
+  ([docs/api.md](https://github.com/roduk/StockR/blob/main/docs/api.md)).
+
+[Unreleased]: https://github.com/roduk/StockR/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/roduk/StockR/releases/tag/v1.0.0

@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 403, 'title' => "You can't open this", 'lead' => $exception->getMessage() && $exception->getMessage() !== 'This action is unauthorized.' ? $exception->getMessage() : 'Your role does not include this page. Ask an admin if you need it.'])

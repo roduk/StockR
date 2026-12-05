@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in StockR doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Security problems go to security@rod.ac, not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to Check in
+        2. Scan an item
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StockR version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed from
+      options:
+        - Release archive
+        - Git
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PHP version and database
+      placeholder: PHP 8.4.3, MySQL 8.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone 15, Chrome 141 on Windows
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors from storage/logs/laravel.log
+      description: Remove passwords, keys and personal details first.
+      render: text
