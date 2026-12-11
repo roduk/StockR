@@ -12,6 +12,8 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+
 ### Added
 - The Settings page shows which StockR version is running.
 
@@ -70,5 +72,6 @@ The first public release.
 - JSON API for syncing items and stock with another system
   ([docs/api.md](https://github.com/roduk/StockR/blob/main/docs/api.md)).
 
-[Unreleased]: https://github.com/roduk/StockR/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/roduk/StockR/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/roduk/StockR/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/roduk/StockR/releases/tag/v1.0.0
