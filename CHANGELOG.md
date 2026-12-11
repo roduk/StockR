@@ -12,6 +12,12 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Update Laravel to 13.46.0 for four framework advisories: memory
+  exhaustion in validation messages, URL and HTML injection through a
+  trusted proxy's `X-Forwarded-Prefix` header (including password-reset
+  links), and an open redirect bypass.
+
 ## [1.0.0] - 2026-12-05
 
 The first public release.
