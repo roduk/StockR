@@ -109,8 +109,9 @@
 
                 <section class="settings-panel" aria-labelledby="settings-server">
                     <h2 class="section-title" id="settings-server">Set on the server</h2>
-                    <p class="text-muted settings-copy">These come from the <span class="mono">.env</span> file, so they change with a deploy rather than here.</p>
+                    <p class="text-muted settings-copy">These come with the installed release and its <span class="mono">.env</span> file, so they change with a deploy rather than here.</p>
                     <div class="spec">
+                        <div class="spec-row"><span>StockR version</span><span class="mono">{{ config('stockr.version') }}</span></div>
                         <div class="spec-row"><span>Barcodes and scanning</span><span>{{ $barcodes ? 'On' : 'Off' }} <span class="mono text-dim">STOCKR_BARCODES</span></span></div>
                         <div class="spec-row"><span>Sign-in</span><span>{{ \App\Auth\AuthMode::ldap() ? 'Directory (LDAP)' : 'StockR accounts' }} <span class="mono text-dim">STOCKR_AUTH</span></span></div>
                     </div>

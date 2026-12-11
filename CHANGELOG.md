@@ -12,6 +12,14 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The Settings page shows which StockR version is running.
+
+### Fixed
+- The Stock locations table on item and optic pages is more compact and
+  consistent, and fits narrow screens: site and place names wrap instead of
+  being cut off, and the Move buttons are no longer clipped.
+
 ### Security
 - Update Laravel to 13.46.0 for four framework advisories: memory
   exhaustion in validation messages, URL and HTML injection through a
