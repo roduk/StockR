@@ -80,7 +80,7 @@
 
         <h2 class="section-title roles-title" id="roles">What each role can do</h2>
         <div class="table-scroll roles-table">
-            <table class="table table-fixed table-plain">
+            <table class="table table-fixed table-plain table-matrix">
                 <thead><tr><th>Permission</th>@foreach (\App\Enums\Role::cases() as $role)<th class="align-center column-role">{{ $role->label() }}</th>@endforeach</tr></thead>
                 <tbody>
                 @foreach (\App\Enums\Role::permissions() as $permission)

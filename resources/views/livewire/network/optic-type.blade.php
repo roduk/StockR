@@ -49,7 +49,7 @@
                     <h2 class="section-title" id="locations-title">Stock locations</h2>
                 </div>
                 <div class="table-scroll locations-table">
-                    <table class="table table-fixed table-numeric table-plain">
+                    <table class="table table-fixed table-numeric table-plain table-matrix">
                         <thead>
                         <tr>
                             <th>Shelf</th>
@@ -141,7 +141,7 @@
                             @can('move-stock')
                                 <th class="column-pick"><span class="visually-hidden">Tick</span></th>
                             @endcan
-                            <th class="column-serial">Serial</th>
+                            <th class="column-serial" data-main>Serial</th>
                             <th class="column-place">Shelf</th>
                             @foreach ($fields as $field)
                                 <th>{{ $field->label }}</th>
