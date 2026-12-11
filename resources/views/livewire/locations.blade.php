@@ -94,7 +94,7 @@
                 @else
                     <div class="table-scroll shelves-table">
                         <table class="table table-fixed table-numeric">
-                            <thead><tr><th class="column-code">Shelf</th><th>Holds</th><th class="align-right column-number">SKUs</th><th class="align-right column-number">Units</th></tr></thead>
+                            <thead><tr><th class="column-code" data-main>Shelf</th><th>Holds</th><th class="align-right column-number">SKUs</th><th class="align-right column-number">Units</th></tr></thead>
                             <tbody>
                             @foreach ($this->shelves as $each)
                                 <tr wire:key="shelf-{{ $each->id }}" aria-selected="{{ $each->is($this->currentShelf) ? 'true' : 'false' }}">

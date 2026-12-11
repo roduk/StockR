@@ -48,7 +48,7 @@
                 @else
                     @php($movable = auth()->user()->can('move-stock') ? $this->sources->pluck('id') : collect())
                     <div class="table-scroll locations-table">
-                        <table class="table table-fixed table-numeric table-plain">
+                        <table class="table table-fixed table-numeric table-plain table-matrix">
                             <thead>
                             <tr>
                                 <th>Place</th>

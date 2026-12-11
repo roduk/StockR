@@ -2176,6 +2176,142 @@ a.card {
   text-overflow: ellipsis;
 }
 
+// Resizing: resources/js/tables.js marks the headers that can be dragged
+// wider or narrower by their right edge. Not on touch screens.
+.table-fixed th[data-resize] {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    right: 0;
+    bottom: 25%;
+    width: 8px;
+    cursor: col-resize;
+    background: linear-gradient(var(--color-neutral-800), var(--color-neutral-800)) no-repeat right / 1px 100%;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    &::after {
+      content: none;
+    }
+  }
+}
+
+.resizing-column,
+.resizing-column * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+// Cards: when a table has less room than its --table-min (640px if it sets
+// none), tables.js marks the scroller data-cards and each row becomes a card
+// instead of scrolling sideways. It also labels the cells: "lead" cells
+// (tick, photo) sit beside the "main" one, each "field" follows as its label
+// and value, two to a line when there is room, and "end" cells (buttons)
+// close the card. Text wraps here rather than being cut.
+.table-scroll {
+  container: table / inline-size;
+}
+
+.table-scroll[data-cards] {
+  > .table:not(.table-matrix) {
+    min-width: 0 !important;
+    table-layout: auto;
+
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody,
+    tbody tr {
+      display: block;
+    }
+
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      padding: 10px 0;
+    }
+
+    tbody :is(td, th) {
+      display: block;
+      width: auto !important;
+      padding: 0;
+      overflow: visible;
+      white-space: normal;
+      text-align: left;
+    }
+
+    td :is(.part-name, .part-sub) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    // The lead and main cells open the card whatever their column.
+    [data-cell="lead"] {
+      order: -2;
+    }
+
+    [data-cell="main"] {
+      order: -1;
+      flex: 1 1 60%;
+      min-width: 0;
+    }
+
+    [data-cell="field"] {
+      display: flex;
+      flex: 1 1 100%;
+      gap: 12px;
+      align-items: baseline;
+      overflow-wrap: anywhere;
+
+      &::before {
+        content: attr(data-label);
+        flex: 0 0 34%;
+        font-family: var(--font-body);
+        font-size: var(--text-xs);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-text-dim);
+      }
+    }
+
+    [data-empty] {
+      display: none;
+    }
+
+    [data-cell="end"] {
+      display: flex;
+      flex: 1 1 100%;
+      justify-content: flex-end;
+    }
+
+    [data-cell="span"] {
+      flex: 1 1 100%;
+    }
+  }
+
+  @container table (min-width: 520px) {
+    > .table:not(.table-matrix) [data-cell="field"] {
+      flex: 0 1 calc(50% - 5px);
+
+      &::before {
+        flex-basis: 40%;
+      }
+    }
+  }
+}
+
 // Stock figures, thumbnails and avatars --------------------------------------
 
 // The stock-level bar: fill against the reorder mark. The number beside it
@@ -3066,7 +3202,7 @@ a.stat-link {
 // Columns sized so the widest tag ("Not stocked here") and both In and Out
 // buttons fit whole; below this width the table scrolls instead of clipping.
 .items-table {
-  --table-min: 1000px;
+  --table-min: 940px;
 }
 
 .column-check {
@@ -4268,7 +4404,7 @@ a.stat-link {
   }
 
   .column-actions {
-    width: 170px;
+    width: 184px;
   }
 }
 

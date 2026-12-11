@@ -12,7 +12,14 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Table columns can be resized by dragging the edge of their header, and
+  each browser remembers the widths. Double-click the edge to reset one.
+- Text cut short in a table shows in full when you hover over it.
+
 ### Changed
+- Tables too narrow for their columns, on phones and tablets, show each
+  row as a card with labelled values instead of scrolling sideways.
 - The Ctrl+Enter hint is now a small key cap on a dialog's main button
   (⌘↵ on a Mac) instead of text beside it, and pages no longer show it. The
   shortcut still works everywhere.

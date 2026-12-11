@@ -71,7 +71,7 @@
                 <x-state title="{{ $roomName }} has no shelves">Choose another room, or add shelves to this one on Locations.</x-state>
             @else
                 <div class="table-scroll network-grid" style="--columns: {{ $columns->count() }}">
-                    <table class="table table-numeric network-table">
+                    <table class="table table-numeric table-matrix network-table">
                         <thead>
                         <tr>
                             <th class="network-name network-length" scope="col">Length</th>

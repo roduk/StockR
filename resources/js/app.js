@@ -17,6 +17,7 @@ import toasts from './toasts';
 import { ask, confirmLivewire } from './confirm';
 import reportFailures from './failures';
 import './shortcuts';
+import './tables';
 
 Alpine.data('menu', menu);
 Alpine.data('dialog', dialog);
