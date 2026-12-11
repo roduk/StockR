@@ -93,6 +93,9 @@ alone miss some front-end problems.
 - Database changes are new migrations. Never edit a migration that has been
   released.
 
+Maintainers publish releases as described in
+[docs/releasing.md](docs/releasing.md).
+
 ## Licence of contributions
 
 StockR is offered under the AGPL-3.0 and under a commercial licence (see

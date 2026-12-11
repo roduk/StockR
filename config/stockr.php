@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // The release this code is, from the VERSION file.
+    'version' => trim(file_get_contents(base_path('VERSION'))),
+
     // First site and admin, created by `php artisan migrate --seed`.
     'initial' => [
         'site' => env('STOCKR_SITE_NAME', 'Main site'),

@@ -137,6 +137,7 @@ class MoveAndDuplicateTest extends StockTestCase
 
         $this->actingAs($this->admin());
         Livewire::test(SettingsPage::class)
+            ->assertSee(trim(file_get_contents(base_path('VERSION'))))
             ->set('values.sku_prefix', 'has space')
             ->call('save')
             ->assertHasErrors('values.sku_prefix')

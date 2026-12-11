@@ -21,15 +21,17 @@ StockR uses [Semantic Versioning](https://semver.org). See the top of
 2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [1.2.0] - YYYY-MM-DD`,
    add a fresh empty `## [Unreleased]` above it, and update the compare links
    at the bottom.
-3. Commit: `git commit -am "Release 1.2.0"`.
-4. Tag and push:
+3. Set `VERSION` to `1.2.0`. The Settings page shows it, and the Release
+   workflow stops if it does not match the tag.
+4. Commit: `git commit -s -am "Release 1.2.0"`.
+5. Tag and push:
 
    ```bash
    git tag -a v1.2.0 -m "StockR 1.2.0"
    git push origin main v1.2.0
    ```
 
-5. The Release workflow runs the tests, builds
+6. The Release workflow runs the tests, builds
    `stockr-v1.2.0.tar.gz` and `.zip` (with `vendor/` and `public/build/`
    included, `tests/` left out), and publishes a GitHub release with that
    version's changelog section as its notes.

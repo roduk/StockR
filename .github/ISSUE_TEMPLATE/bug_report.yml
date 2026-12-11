@@ -27,6 +27,7 @@ body:
     id: version
     attributes:
       label: StockR version
+      description: Shown under "Set on the server" on the Settings page.
       placeholder: v1.0.0
     validations:
       required: true

@@ -30,6 +30,10 @@ jobs:
         id: meta
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$(cat VERSION)" != "$VERSION" ]; then
+            echo "VERSION says $(cat VERSION), but the tag is $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
           awk -v v="$VERSION" '
             $0 ~ "^## \\[" v "\\]" { found = 1; next }
             found && /^## \[/ { exit }

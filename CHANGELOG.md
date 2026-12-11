@@ -12,6 +12,9 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The Settings page shows which StockR version is running.
+
 ### Fixed
 - The Stock locations table on item and optic pages is more compact and
   consistent, and fits narrow screens: site and place names wrap instead of
