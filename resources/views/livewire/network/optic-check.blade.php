@@ -74,7 +74,6 @@
                 </div>
                 <div class="page-actions">
                     <button class="button button-secondary" type="button" wire:click="finishLater">Back to shelves</button>
-                    <x-key-hint />
                     <button class="button button-primary" type="button" wire:click="save" wire:loading.attr="disabled" wire:target="save" data-save-shortcut
                             @if ($missing->isNotEmpty()) data-confirm-title="Save the stock check?" data-confirm-action="Save stock check" wire:confirm="{{ $missing->count() }} {{ Str::plural('optic', $missing->count()) }} expected here {{ $missing->count() === 1 ? 'was' : 'were' }} not scanned and will be marked missing. Save?" @endif>Save stock check</button>
                 </div>

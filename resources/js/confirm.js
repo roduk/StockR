@@ -23,7 +23,6 @@ function build() {
         <div class="dialog-header"><h2 class="dialog-title" id="confirm-title"></h2></div>
         <div class="dialog-body"><p class="confirm-message" id="confirm-message"></p></div>
         <div class="dialog-actions">
-            <span class="key-hint">Ctrl+Enter</span>
             <button class="button button-secondary" type="button" data-answer="no">Cancel</button>
             <button class="button" type="button" data-answer="yes"></button>
         </div>`;

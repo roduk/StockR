@@ -12,7 +12,6 @@
         <div class="topbar-actions">
             <span class="text-faint text-small edit-draft" x-text="savedLabel" title="Kept in this browser until you save or discard. Photos are not kept."></span>
             <button class="button button-secondary" type="button" wire:click="cancel">{{ $item ? 'Cancel' : 'Discard' }}</button>
-            <x-key-hint />
             <button class="button button-primary" type="submit" form="item-form" data-save-shortcut wire:loading.attr="disabled" wire:target="save, uploads">Save item</button>
         </div>
     </x-topbar>

@@ -8,7 +8,6 @@
             @if ($this->staged->isNotEmpty())
                 <button class="button button-secondary" type="button" wire:click="discard">Clear list</button>
             @endif
-            <x-key-hint />
             <button class="button button-primary" type="button" wire:click="commitRun" data-save-shortcut wire:loading.attr="disabled" wire:target="commitRun" @disabled($this->committable->isEmpty())>
                 {{ $this->committable->isEmpty() ? 'Check in' : 'Check in '.number_format($this->units).' '.Str::plural('unit', $this->units) }}
             </button>

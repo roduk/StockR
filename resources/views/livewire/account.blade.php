@@ -39,7 +39,6 @@
                     <label class="radio"><input type="checkbox" wire:model="followsAlerts"><span class="radio-dot rules-box"></span>Email me stock alerts and the daily digest for my sites</label>
                     <div class="row">
                         <button class="button button-primary" type="submit">Save profile</button>
-                        <x-key-hint />
                     </div>
                 </form>
             </section>
@@ -68,7 +67,6 @@
                     </div>
                     <div class="row">
                         <button class="button button-primary" type="submit">Change password</button>
-                        <x-key-hint />
                     </div>
                 </form>
                 @endif

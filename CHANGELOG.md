@@ -12,6 +12,11 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The Ctrl+Enter hint is now a small key cap on a dialog's main button
+  (⌘↵ on a Mac) instead of text beside it, and pages no longer show it. The
+  shortcut still works everywhere.
+
 ## [1.0.1] - 2026-12-11
 
 ### Added

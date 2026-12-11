@@ -16,9 +16,6 @@
     </div>
     @isset($actions)
         <div class="dialog-actions">
-            @if (str_contains($actions, 'button-primary'))
-                <x-key-hint />
-            @endif
             {{ $actions }}
         </div>
     @endisset

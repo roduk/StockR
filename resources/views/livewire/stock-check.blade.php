@@ -72,7 +72,6 @@
                 </div>
                 <div class="page-actions">
                     <button class="button button-secondary" type="button" wire:click="finishLater">Back to shelves</button>
-                    <x-key-hint />
                     <button class="button button-primary" type="button" wire:click="save" wire:loading.attr="disabled" wire:target="save" data-save-shortcut>Save stock check</button>
                 </div>
             </div>
@@ -163,7 +162,6 @@
             </div>
 
             <div class="form-actions">
-                <x-key-hint />
                 <button class="button button-primary button-large" type="button" wire:click="save" wire:loading.attr="disabled" wire:target="save" data-save-shortcut>Save stock check</button>
             </div>
         @endif
