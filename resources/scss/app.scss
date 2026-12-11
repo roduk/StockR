@@ -3213,31 +3213,38 @@ a.stat-link {
 
 // Stock locations: one table grouped by site, this site first. Each site row
 // carries the site total; the places under it carry their own count and when
-// they were last checked.
+// they were last checked. Names and paths wrap rather than cut off, so the
+// table fits the column at every width without scrolling sideways.
 .locations-table {
-  --table-min: 460px;
+  // The item page puts the table beside the photo down to $medium, so the
+  // columns follow the table's own width rather than the window's.
+  container-type: inline-size;
 
   .column-count {
-    width: 120px;
+    width: 96px;
   }
 
   .column-checked {
-    width: 200px;
-    padding-left: 48px;
+    width: 160px;
+    padding-left: 28px;
   }
 
   .column-place-move {
-    width: 84px;
+    width: 72px;
   }
 
   td {
-    padding-top: 11px;
-    padding-bottom: 11px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
-  @include below($narrow) {
-    --table-min: 0;
+  // The button brings its own padding, so the cell adds none.
+  .cell-actions {
+    overflow: visible;
+    padding-inline: 0;
+  }
 
+  @container (max-width: 560px) {
     thead th {
       white-space: normal;
       vertical-align: bottom;
@@ -3248,12 +3255,12 @@ a.stat-link {
     }
 
     .column-checked {
-      width: 112px;
-      padding-left: 20px;
+      width: 96px;
+      padding-left: 16px;
     }
 
     .column-place-move {
-      width: 72px;
+      width: 60px;
     }
   }
 }
@@ -3261,18 +3268,24 @@ a.stat-link {
 .locations-site {
   th,
   td {
-    padding-top: 22px;
+    padding-top: 16px;
+    padding-bottom: 6px;
   }
 
   th {
-    padding-bottom: 8px;
+    overflow-wrap: anywhere;
+    white-space: normal;
     text-transform: none;
     letter-spacing: 0;
-    font-family: var(--font-heading);
-    font-weight: var(--font-heading-weight);
-    font-size: var(--text-lg);
+    font-weight: 600;
+    font-size: var(--text-base);
     color: var(--color-text);
     scroll-margin-top: 20px;
+  }
+
+  .in-stock {
+    font-size: var(--text-base);
+    font-weight: 600;
   }
 
   &[data-current="true"] th {
@@ -3280,18 +3293,29 @@ a.stat-link {
   }
 }
 
+// A place under its site: the path in the code face, indented. In a narrow
+// column it wraps between its parts (room, shelf, container), keeping each
+// code whole unless the code alone is wider than the column.
 .locations-table td.locations-place {
-  padding-left: 24px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding-left: 20px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   color: var(--color-text-muted);
+
+  .place-code {
+    white-space: normal;
+  }
+}
+
+.locations-segment {
+  display: inline-block;
 }
 
 .locations-total td {
-  padding-top: 16px;
-  font-weight: 500;
+  padding-top: 12px;
+  font-weight: 600;
+  background: fade-rule() no-repeat top / 100% 1px;
 }
 
 .detail-history {

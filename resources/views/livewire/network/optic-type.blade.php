@@ -67,7 +67,7 @@
                             </tr>
                             @foreach ($stocks->sortByDesc('on_hand') as $stock)
                                 <tr wire:key="stock-{{ $stock->id }}">
-                                    <td class="locations-place">{{ $stock->shelf ? $stock->shelf->room->name.' › '.$stock->shelf->code : 'Loose' }}</td>
+                                    <td class="locations-place">@if ($stock->shelf)<span class="locations-segment">{{ $stock->shelf->room->name }}</span> › <span class="locations-segment">{{ $stock->shelf->code }}</span>@else Loose @endif</td>
                                     <td class="align-right">{{ number_format($stock->on_hand) }}</td>
                                     <td class="column-checked text-dim">{{ $stock->last_counted_at?->diffForHumans() ?? 'Not yet' }}</td>
                                 </tr>

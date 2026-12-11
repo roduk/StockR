@@ -67,7 +67,7 @@
                                 </tr>
                                 @forelse ($level->places->sortByDesc('on_hand') as $place)
                                     <tr wire:key="place-{{ $place->id }}">
-                                        <td class="locations-place"><span class="place-code" title="{{ $place->path() }}">{{ $place->path() }}</span></td>
+                                        <td class="locations-place"><span class="place-code">@foreach (explode(' › ', $place->path()) as $segment)@unless ($loop->first) › @endunless<span class="locations-segment">{{ $segment }}</span>@endforeach</span></td>
                                         <td class="align-right">{{ number_format($place->on_hand) }}</td>
                                         <td class="column-checked text-dim">{{ $place->last_counted_at?->diffForHumans() ?? 'Not yet' }}</td>
                                         @if ($movable->isNotEmpty())
