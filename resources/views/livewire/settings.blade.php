@@ -10,7 +10,6 @@
                 </div>
                 <div class="page-actions">
                     <button class="button button-ghost" type="button" wire:click="resetDefaults">Fill in defaults</button>
-                    <x-key-hint />
                     <button class="button button-primary" type="submit" data-save-shortcut wire:loading.attr="disabled" wire:target="save">Save settings</button>
                 </div>
             </div>

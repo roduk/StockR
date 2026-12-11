@@ -17,7 +17,18 @@ document.addEventListener('keydown', (event) => {
 
 // Ctrl+Enter (or Cmd+Enter) saves. In an open dialog it presses the dialog's
 // main button; on a page it presses the button marked data-save-shortcut, or
-// submits the form being typed in. The <x-key-hint> next to each says so.
+// submits the form being typed in. Dialog buttons show the keys (app.scss),
+// written the Mac way on a Mac. wire:navigate swaps the page's root element,
+// so set it again after each visit.
+const macKeys = () => {
+    if (/mac|iphone|ipad/i.test(navigator.userAgentData?.platform ?? navigator.platform)) {
+        document.documentElement.style.setProperty('--save-keys', '"⌘↵"');
+    }
+};
+
+macKeys();
+document.addEventListener('livewire:navigated', macKeys);
+
 const visible = (element) => element && !element.disabled && element.getAttribute('aria-disabled') !== 'true' && element.getClientRects().length > 0;
 
 document.addEventListener('keydown', (event) => {
