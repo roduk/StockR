@@ -12,6 +12,8 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Added
 - A general API at `/api/v1`. Admins make API keys on the new API keys page
   and allow or deny each permission per key (sites, reading and changing
@@ -126,7 +128,8 @@ The first public release.
 - JSON API for syncing items and stock with another system
   ([docs/api.md](https://github.com/roduk/StockR/blob/main/docs/api.md)).
 
-[Unreleased]: https://github.com/roduk/StockR/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/roduk/StockR/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/roduk/StockR/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/roduk/StockR/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/roduk/StockR/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/roduk/StockR/compare/v1.0.0...v1.0.1
