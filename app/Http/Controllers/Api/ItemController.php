@@ -24,7 +24,7 @@ class ItemController extends Controller
         ]);
 
         // On or after, not after: two items saved in the same second must both be sent.
-        $page = Item::with('stockLevels', 'tags')
+        $page = Item::with('stockLevels', 'tags', 'reservations')
             ->when($filters['updatedSince'] ?? null, fn ($query, $since) => $query->where('updated_at', '>=', now()->parse($since)))
             ->orderBy('updated_at')
             ->orderBy('id')
@@ -38,7 +38,7 @@ class ItemController extends Controller
 
     public function show(Item $item): JsonResponse
     {
-        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))]);
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags', 'reservations'))]);
     }
 
     public function store(Request $request): JsonResponse
@@ -59,7 +59,7 @@ class ItemController extends Controller
 
         $this->syncTags($item, $data);
 
-        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))], 201);
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags', 'reservations'))], 201);
     }
 
     public function update(Request $request, Item $item): JsonResponse
@@ -73,7 +73,7 @@ class ItemController extends Controller
         $item->update(collect($data)->except('tags')->all());
         $this->syncTags($item, $data);
 
-        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))]);
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags', 'reservations'))]);
     }
 
     /** Tags, when they are on: a list of tag ids that replaces the item's tags. */
@@ -97,7 +97,12 @@ class ItemController extends Controller
             'name' => $item->name,
             'description' => $item->description,
             'updatedAt' => $item->updated_at->toIso8601String(),
-            'stock' => $item->stockLevels->map(fn ($level) => ['siteId' => $level->site_id, 'onHand' => (int) $level->on_hand])->values(),
+            'stock' => $item->stockLevels->map(fn ($level) => [
+                'siteId' => $level->site_id,
+                'onHand' => (int) $level->on_hand,
+                'reserved' => $reserved = (int) $item->reservations->where('site_id', $level->site_id)->sum('quantity'),
+                'free' => max(0, (int) $level->on_hand - $reserved),
+            ])->values(),
             ...(Features::tags() ? ['tags' => $item->tags->map->present()->values()] : []),
         ];
     }

@@ -40,11 +40,19 @@
             @foreach ($this->shortfalls as $line)
                 <div class="callout callout-warn run-shortfall" role="alert" wire:key="short-{{ $line->item->id }}">
                     <x-icon name="low-stock" />
+                    @php($canTake = min($line->onHand, $line->free))
                     <div class="grow">
-                        <div class="callout-title">Currently <b>{{ $line->onHand }}</b> of <b>{{ $line->item->name }}</b> are in stock.</div>
-                        <div class="callout-text">You asked for {{ $line->quantity }}.</div>
+                        @if ($line->quantity > $line->free && $line->reserved > 0)
+                            <div class="callout-title"><b>{{ $line->reserved }}</b> of <b>{{ $line->item->name }}</b> reserved, so <b>{{ $line->free }}</b> free to take.</div>
+                            <div class="callout-text">You asked for {{ $line->quantity }}. Remove a reservation on the <a href="{{ route('items.show', $line->item) }}">item page</a> to take more.</div>
+                        @else
+                            <div class="callout-title">Currently <b>{{ $line->onHand }}</b> of <b>{{ $line->item->name }}</b> are in stock.</div>
+                            <div class="callout-text">You asked for {{ $line->quantity }}.</div>
+                        @endif
                     </div>
-                    <button class="button button-secondary" type="button" wire:click="reduce({{ $line->item->id }})">Take {{ $line->onHand }}</button>
+                    @if ($canTake > 0)
+                        <button class="button button-secondary" type="button" wire:click="reduce({{ $line->item->id }})">Take {{ $canTake }}</button>
+                    @endif
                 </div>
             @endforeach
         </section>

@@ -61,6 +61,11 @@ class Item extends Model
         $this->unsetRelation('tags');
     }
 
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
     public function photos(): HasMany
     {
         return $this->hasMany(ItemPhoto::class)->orderBy('position');
@@ -101,6 +106,7 @@ class Item extends Model
             Movement::whereIn('id', $movements)->update(['reverses_id' => null]);
             Movement::whereIn('id', $movements)->delete();
             $this->stockLevels()->delete();
+            $this->reservations()->delete();
             $this->tags()->detach();
             $this->delete();
         });

@@ -28,6 +28,8 @@ class ApiKey extends Model
         'items:write' => 'Create and change items',
         'movements:read' => 'Read the Movement Log',
         'movements:write' => 'Check stock in and out',
+        'reservations:read' => 'Read reservations',
+        'reservations:write' => 'Reserve stock and remove reservations',
     ];
 
     /** Added to the key's name wherever it stands in for a person, such as the Movement Log. */

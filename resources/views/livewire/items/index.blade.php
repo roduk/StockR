@@ -147,7 +147,12 @@
                             </td>
                             <td class="text-muted">{{ $item->sku }}</td>
                             <td class="text-muted place-code" title="{{ $level?->code() }}">{{ $level?->code() ?? 'not here' }}</td>
-                            <td class="align-right"><span class="{{ $level?->figureClass() ?? 'in-stock in-stock-zero' }}">{{ $level?->on_hand ?? 0 }}</span></td>
+                            <td class="align-right">
+                                <span class="{{ $level?->figureClass() ?? 'in-stock in-stock-zero' }}">{{ $level?->on_hand ?? 0 }}</span>
+                                @if (($held = $item->reservations->sum('quantity')) > 0)
+                                    <div class="reserve-count">{{ number_format($held) }} reserved</div>
+                                @endif
+                            </td>
                             <td>
                                 @if ($level)
                                     <span class="tag {{ $level->statusTag() }}">{{ $level->statusLabel() }}</span>

@@ -24,6 +24,15 @@ All notable changes to StockR are listed here. The format follows
   show them on their page and in the Items list, and the list filters by
   tag. Duplicating an item copies its tags. `STOCKR_TAGS=false` turns tags
   off everywhere.
+- Stock reservations. Anyone who moves stock can reserve some of an item at
+  a site from the item page, with an optional note, and remove the
+  reservation later. Reserved stock stays in stock but cannot be checked out
+  or moved to another site; the item page, Items list and Check out show how
+  many are reserved and free.
+- The API reads, makes and removes reservations (`GET`, `POST` and
+  `DELETE /api/v1/reservations`) with the new `reservations:read` and
+  `reservations:write` key permissions, and each item's stock per site now
+  includes `reserved` and `free`.
 - The API includes each item's tags, sets them with `tags` on
   `POST /api/v1/items` and `PATCH /api/v1/items/{id}`, and lists them at
   `GET /api/v1/tags`.

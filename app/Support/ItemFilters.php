@@ -24,7 +24,7 @@ class ItemFilters
             ->matching($search)
             ->leftJoin('stock_levels as level', fn ($join) => $join->on('level.item_id', '=', 'items.id')->where('level.site_id', $site->id))
             ->select('items.*')
-            ->with(['type', 'manufacturer', 'photos', 'tags', 'stockLevels' => fn ($levels) => $levels->where('site_id', $site->id)->with('room', 'shelf', 'container')]);
+            ->with(['type', 'manufacturer', 'photos', 'tags', 'reservations' => fn ($held) => $held->where('site_id', $site->id), 'stockLevels' => fn ($levels) => $levels->where('site_id', $site->id)->with('room', 'shelf', 'container')]);
 
         match ($view) {
             'in-stock' => $query->where('level.on_hand', '>', 0)->whereColumn('level.on_hand', '>', 'level.low_stock_at'),

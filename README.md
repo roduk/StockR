@@ -55,6 +55,7 @@ looks.
 
 **Stock**
 - Check in, check out and move stock between sites, rooms, shelves and containers.
+- Reserve stock for a job with a note: it stays in stock but cannot be checked out until the reservation is removed.
 - Stock checks: count a shelf, and StockR books the differences.
 - Low stock levels per item, a Low stock page, out of stock emails and a daily summary per site.
 - A full movement log with references, reasons and CSV export. Admins can undo a movement.

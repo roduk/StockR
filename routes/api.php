@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\MovementController;
+use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\Api\TagController;
@@ -25,4 +26,8 @@ Route::prefix('v1')->middleware([AuthenticateApiKey::class, 'throttle:api'])->gr
 
     Route::get('movements', [MovementController::class, 'index'])->middleware($allows('movements:read'));
     Route::post('movements', [MovementController::class, 'store'])->middleware($allows('movements:write'));
+
+    Route::get('reservations', [ReservationController::class, 'index'])->middleware($allows('reservations:read'));
+    Route::post('reservations', [ReservationController::class, 'store'])->middleware($allows('reservations:write'));
+    Route::delete('reservations/{reservation}', [ReservationController::class, 'destroy'])->middleware($allows('reservations:write'));
 });

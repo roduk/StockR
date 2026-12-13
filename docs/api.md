@@ -19,6 +19,8 @@ it, so a lost key is deleted and replaced. Deleting a key stops it at once.
 | `items:write` | Create and change items (`POST /items`, `PATCH /items/{id}`) |
 | `movements:read` | Read the Movement Log (`GET /movements`) |
 | `movements:write` | Check stock in and out (`POST /movements`) |
+| `reservations:read` | Read reservations (`GET /reservations`) |
+| `reservations:write` | Reserve stock and remove reservations (`POST /reservations`, `DELETE /reservations/{id}`) |
 
 Stock changes and items made with a key are recorded under the key's name
 with "(API)" after it, for example "Parts sync (API)", so the Movement Log
@@ -103,7 +105,7 @@ Items, 100 a page, with stock at each site.
       "name": "1U blanking panel, toolless",
       "description": "Toolless 1U blanking panel, black.",
       "updatedAt": "2026-12-05T22:36:00+00:00",
-      "stock": [ { "siteId": 1, "onHand": 176 } ],
+      "stock": [ { "siteId": 1, "onHand": 176, "reserved": 20, "free": 156 } ],
       "tags": [ { "id": 3, "name": "Spares only", "colour": "amber", "icon": "flag" } ]
     }
   ],
@@ -113,7 +115,9 @@ Items, 100 a page, with stock at each site.
 
 `nextPage` is `null` on the last page.
 
-`tags` is left out when tags are turned off (`STOCKR_TAGS=false`).
+`onHand` is everything at the site; `reserved` is held by reservations and
+`free` is what can be checked out. `tags` is left out when tags are turned
+off (`STOCKR_TAGS=false`).
 
 ### `GET /items/{id}`
 
@@ -194,8 +198,50 @@ Check in and Check out do in the app.
 | `note` | Optional |
 
 Returns `201` with the new movement, or `200` with the existing one when the
-`externalKey` was seen before. Taking out more than the site holds returns
-`422`.
+`externalKey` was seen before. Taking out more than the site holds, or more
+than is free of reservations, returns `422`.
+
+### `GET /reservations`
+
+Stock held back at a site. It stays in stock, but checking it out or moving it
+to another site is refused until the reservation is removed.
+
+| Query | |
+| --- | --- |
+| `itemId` | Only this item |
+| `siteId` | Only this site |
+
+```json
+{
+  "data": [
+    {
+      "id": 7,
+      "itemId": 10,
+      "siteId": 1,
+      "quantity": 20,
+      "note": "Rack C build, job 4411",
+      "userName": "Parts sync (API)",
+      "createdAt": "2026-12-13T10:15:00+00:00"
+    }
+  ]
+}
+```
+
+### `POST /reservations`
+
+Reserves stock. Returns `201` with the reservation, or `422` when the site does
+not have that many free.
+
+| Field | |
+| --- | --- |
+| `itemId` | Required |
+| `siteId` | Required |
+| `quantity` | Required, 1 or more, up to what is free |
+| `note` | Optional, up to 500 characters. Shown on the item page |
+
+### `DELETE /reservations/{id}`
+
+Removes a reservation, so the stock is free again. Returns `204`.
 
 ## Example
 

@@ -3596,6 +3596,48 @@ a.stat-link {
   margin-top: 9px;
 }
 
+// Reservations on the item page: how many, where, the note and who made it.
+// The site rows in Stock locations say how many are reserved and free.
+.reserve-table {
+  --table-min: 560px;
+
+  .column-qty {
+    width: 64px;
+  }
+
+  .column-site {
+    width: 150px;
+  }
+
+  .column-user {
+    width: 150px;
+  }
+
+  .column-actions {
+    width: 96px;
+  }
+}
+
+.reserve-form {
+  gap: var(--space-4);
+
+  .field + .field {
+    margin-top: 0;
+  }
+}
+
+.reserve-note {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reserve-count {
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
 // Item form ------------------------------------------------------------------
 
 // New and edit item: two columns of grouped fields under small eyebrows.
