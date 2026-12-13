@@ -82,7 +82,7 @@ looks.
 - Light and dark themes, a responsive layout for phones, and Ctrl+Enter to save.
 - Unsaved work on long forms is kept in the browser and restored after a refresh.
 - Fast search through Meilisearch, or straight from the database on small installs.
-- A small JSON API for keeping another system's parts and stock in step ([API docs](docs/api.md)).
+- A JSON API for other systems, with keys and per-key permissions managed by admins ([API docs](docs/api.md)).
 
 ## Screenshots
 
@@ -197,7 +197,7 @@ Everything server-side is set in `.env`. The settings people change most:
 Admins change the rest (required references, page size, email footer, invite
 expiry and more) in the app at **Settings**.
 
-The full list, including LDAP, mail and the API key, is in
+The full list, including LDAP and mail, is in
 **[docs/configuration.md](docs/configuration.md)**.
 
 ## Upgrading

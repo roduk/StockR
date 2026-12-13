@@ -5460,6 +5460,64 @@ a.stat-link {
   margin: 0;
 }
 
+// API keys -------------------------------------------------------------------
+
+// API keys: one row per key with what it is allowed; the form sets each
+// permission to Allow or Deny.
+
+.keys-empty {
+  margin-top: 14px;
+}
+
+.keys-table {
+  max-width: min(960px, 100%);
+
+  .column-used {
+    width: 140px;
+  }
+
+  .column-actions {
+    width: 160px;
+  }
+}
+
+.keys-prefix {
+  font-size: var(--text-sm);
+}
+
+.keys-allowed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.keys-form {
+  gap: 14px;
+
+  .field + .field {
+    margin-top: 0;
+  }
+}
+
+.keys-permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.keys-permission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.keys-secret {
+  gap: 8px;
+}
+
 // Account --------------------------------------------------------------------
 
 // Account: three short panels side by side, stacked on narrow screens.

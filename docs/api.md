@@ -1,59 +1,85 @@
 # StockR API
 
-StockR has a small JSON API for keeping another system's parts and stock in
-step with StockR. It was written for MaintainDC, a maintenance system, which
-is why the routes carry its name, but any system can use it.
+StockR has a JSON API for other systems, such as a maintenance or ticketing
+system, to read items and stock and to book stock in and out.
 
 The API covers general items only. Cables and optics are not included.
 
-## Turning it on
+## Keys
 
-The API is off until you set a key. In `.env`:
+An admin makes a key for each system on the **API keys** page (Admin › API
+keys) and sets each permission to Allow or Deny. Anything not allowed is
+refused. The key is shown once, when it is made; StockR keeps only a hash of
+it, so a lost key is deleted and replaced. Deleting a key stops it at once.
 
-```dotenv
-STOCKR_MAINTAINDC_KEY=      # openssl rand -hex 32
-STOCKR_MAINTAINDC_USER=     # email of an active StockR user
-```
+| Permission | Lets the key |
+| --- | --- |
+| `sites:read` | Read sites and their places (`GET /sites`) |
+| `items:read` | Read items and their stock (`GET /items`, `GET /items/{id}`) |
+| `items:write` | Create and change items (`POST /items`, `PATCH /items/{id}`) |
+| `movements:read` | Read the Movement Log (`GET /movements`) |
+| `movements:write` | Check stock in and out (`POST /movements`) |
 
-Then run `php artisan optimize`. Every stock change made through the API is
-recorded under `STOCKR_MAINTAINDC_USER`, so the Movement Log says who it was.
-A good choice is a dedicated user such as "MaintainDC".
+Stock changes and items made with a key are recorded under the key's name
+with "(API)" after it, for example "Parts sync (API)", so the Movement Log
+shows which system made them.
 
 ## Requests
 
-- Base URL: `https://your-stockr/api/maintaindc/v1`
+- Base URL: `https://your-stockr/api/v1`
 - Send the key as a bearer token: `Authorization: Bearer <key>`
 - Send and accept JSON: `Accept: application/json`
-- Limit: 240 requests a minute
+- Limit: 240 requests a minute per key
 
 | Status | Meaning |
 | --- | --- |
-| 401 | Wrong or missing key |
+| 401 | Wrong, missing or deleted key |
+| 403 | The key is not allowed this. The body names the `permission` it needs |
 | 422 | The request failed validation. The body lists the problems in `errors` |
 | 429 | Too many requests |
-| 503 | The API is turned off, or `STOCKR_MAINTAINDC_USER` is not an active user |
 
 ## Endpoints
 
 ### `GET /status`
 
-Sites, the places each one takes stock into, and the id of the newest
-movement. Call it before a sync.
+Checks a key. Needs no permission. `latestMovementId` is `null` unless the key
+may read movements.
 
 ```json
 {
-  "sites": [
+  "version": "1.2.0",
+  "key": {
+    "name": "Parts sync",
+    "permissions": {
+      "sites:read": true,
+      "items:read": true,
+      "items:write": false,
+      "movements:read": true,
+      "movements:write": true
+    }
+  },
+  "latestMovementId": 1832
+}
+```
+
+### `GET /sites`
+
+Sites and the places each one takes stock into.
+
+```json
+{
+  "data": [
     {
       "id": 1,
       "name": "Northgate DC",
+      "isMobile": false,
       "places": [
         { "token": "room-2", "label": "Hall A" },
         { "token": "shelf-4", "label": "Hall A › A-04" },
         { "token": "container-9", "label": "Hall A › A-04 › BIN-1" }
       ]
     }
-  ],
-  "latestMovementId": 1832
+  ]
 }
 ```
 
@@ -85,6 +111,10 @@ Items, 100 a page, with stock at each site.
 ```
 
 `nextPage` is `null` on the last page.
+
+### `GET /items/{id}`
+
+One item, in the same shape.
 
 ### `POST /items`
 
@@ -130,6 +160,9 @@ Stock movements in id order, for following changes made in StockR.
 }
 ```
 
+`userName` is the person who made the change, or the key's name with
+"(API)" after it for changes made through the API.
+
 ### `POST /movements`
 
 Books stock in (positive quantity) or out (negative quantity), exactly as
@@ -141,8 +174,8 @@ Check in and Check out do in the app.
 | `itemId` | Required |
 | `siteId` | Required |
 | `quantity` | Required, not zero. Positive checks in, negative checks out |
-| `place` | For check in: a place token from `/status`. Left out, stock goes to the place holding the most of that item at the site |
-| `reference` | Optional, shown in the Movement Log. Defaults to `MaintainDC` |
+| `place` | For check in: a place token from `/sites`. Left out, stock goes to the place holding the most of that item at the site |
+| `reference` | Optional, shown in the Movement Log |
 | `note` | Optional |
 
 Returns `201` with the new movement, or `200` with the existing one when the
@@ -152,7 +185,7 @@ Returns `201` with the new movement, or `200` with the existing one when the
 ## Example
 
 ```bash
-curl -s https://stock.example.com/api/maintaindc/v1/movements \
+curl -s https://stock.example.com/api/v1/movements \
   -H "Authorization: Bearer $STOCKR_KEY" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \

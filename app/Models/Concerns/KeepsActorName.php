@@ -2,6 +2,7 @@
 
 namespace App\Models\Concerns;
 
+use App\Models\ApiKey;
 use App\Models\User;
 
 /**
@@ -28,11 +29,15 @@ trait KeepsActorName
         return $this->{static::ACTOR[1]};
     }
 
-    /** "R. Okafor" */
+    /** "R. Okafor", or an API key's name as it stands */
     public function actorShortName(): ?string
     {
         $name = $this->actorName();
 
-        return $name === null ? null : User::shorten($name);
+        if ($name === null || ApiKey::isActorLabel($name)) {
+            return $name;
+        }
+
+        return User::shorten($name);
     }
 }

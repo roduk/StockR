@@ -31,6 +31,7 @@
         'copy' => '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/>',
         // Sliders: settings an admin adjusts.
         'settings' => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+        'key' => '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
         'more' =>'<path d="M6 12h.01M12 12h.01M18 12h.01" style="stroke-width: 3"/>',
     ];
     $sizeClass = match ($size) {

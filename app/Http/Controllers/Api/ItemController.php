@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MaintainDc;
+namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/** Items for MaintainDC, which calls them parts. Only name, SKU and description cross over. */
+/** Items with their stock per site. Only name, SKU and description can be changed through the API. */
 class ItemController extends Controller
 {
     private const PER_PAGE = 100;
@@ -35,6 +35,11 @@ class ItemController extends Controller
         ]);
     }
 
+    public function show(Item $item): JsonResponse
+    {
+        return response()->json(['data' => $this->present($item->load('stockLevels'))]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -47,7 +52,7 @@ class ItemController extends Controller
             'name' => $data['name'],
             'sku' => filled($data['sku'] ?? null) ? $data['sku'] : Sku::next(),
             'description' => $data['description'] ?? null,
-            'created_by' => $request->user()->id,
+            'created_by_name' => $request->attributes->get('apiKey')->actorLabel(),
         ]);
 
         return response()->json(['data' => $this->present($item->load('stockLevels'))], 201);

@@ -95,12 +95,8 @@ Run `php artisan config:clear` after switching `STOCKR_AUTH` on a server.
 
 ### API
 
-The JSON API is off until a key is set. See [api.md](api.md).
-
-| Setting | |
-| --- | --- |
-| `STOCKR_MAINTAINDC_KEY` | A long random key, sent by the other system as a bearer token. Generate one with `openssl rand -hex 32` |
-| `STOCKR_MAINTAINDC_USER` | Email of an active StockR user. Stock changes made through the API are recorded under this person |
+API keys are made by admins in the app, at **API keys**, not in `.env`. See
+[api.md](api.md).
 
 ## App settings (Settings page)
 

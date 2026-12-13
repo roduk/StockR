@@ -12,6 +12,21 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- A general API at `/api/v1`. Admins make API keys on the new API keys page
+  and allow or deny each permission per key (sites, reading and changing
+  items, reading the Movement Log, checking stock in and out). A key is shown
+  once when it is made; StockR keeps only a hash.
+- `GET /api/v1/status` reports the key's name and permissions, and
+  `GET /api/v1/items/{id}` reads one item.
+
+### Removed
+- The MaintainDC link: the `/api/maintaindc/v1` routes and the
+  `STOCKR_MAINTAINDC_KEY` and `STOCKR_MAINTAINDC_USER` settings. Systems that
+  used it need a key from the API keys page and the `/api/v1` address. Sites
+  and their places moved from `/status` to `GET /api/v1/sites`, and stock
+  changes made through the API are logged under the key's name, not a user.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed

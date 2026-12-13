@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
         Route::livewire('/users', Livewire\Users::class)->name('users');
         Route::livewire('/users/{user}', Livewire\UserProfile::class)->name('users.show');
         Route::livewire('/settings', Livewire\Settings::class)->name('settings');
+        Route::livewire('/api-keys', Livewire\ApiKeys::class)->name('api-keys');
     });
 
     Route::livewire('/account', Livewire\Account::class)->name('account');

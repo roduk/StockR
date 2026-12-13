@@ -51,6 +51,7 @@
                 <a class="nav-link" wire:navigate.hover href="{{ route('locations') }}" @if (request()->routeIs('locations')) aria-current="page" @endif><x-icon name="locations" />Locations</a>
                 <a class="nav-link" wire:navigate.hover href="{{ route('users') }}" @if (request()->routeIs('users', 'users.*')) aria-current="page" @endif><x-icon name="users" />Users</a>
                 <a class="nav-link" wire:navigate.hover href="{{ route('settings') }}" @if (request()->routeIs('settings')) aria-current="page" @endif><x-icon name="settings" />Settings</a>
+                <a class="nav-link" wire:navigate.hover href="{{ route('api-keys') }}" @if (request()->routeIs('api-keys')) aria-current="page" @endif><x-icon name="key" />API keys</a>
             </nav>
         @endcan
 

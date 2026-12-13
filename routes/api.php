@@ -1,17 +1,26 @@
 <?php
 
-use App\Http\Controllers\MaintainDc\ItemController;
-use App\Http\Controllers\MaintainDc\MovementController;
-use App\Http\Controllers\MaintainDc\StatusController;
-use App\Http\Middleware\AuthenticateMaintainDc;
+use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\MovementController;
+use App\Http\Controllers\Api\SiteController;
+use App\Http\Controllers\Api\StatusController;
+use App\Http\Middleware\ApiKeyAllows;
+use App\Http\Middleware\AuthenticateApiKey;
 use Illuminate\Support\Facades\Route;
 
-// The link MaintainDC syncs parts and stock through. One shared key; see config/maintaindc.php.
-Route::prefix('maintaindc/v1')->middleware([AuthenticateMaintainDc::class, 'throttle:240,1'])->group(function () {
+// Keys and their permissions are made by admins on the API keys page. See docs/api.md.
+Route::prefix('v1')->middleware([AuthenticateApiKey::class, 'throttle:api'])->group(function () {
+    $allows = fn (string $permission) => ApiKeyAllows::class.':'.$permission;
+
     Route::get('status', StatusController::class);
-    Route::get('items', [ItemController::class, 'index']);
-    Route::post('items', [ItemController::class, 'store']);
-    Route::patch('items/{item}', [ItemController::class, 'update']);
-    Route::get('movements', [MovementController::class, 'index']);
-    Route::post('movements', [MovementController::class, 'store']);
+
+    Route::get('sites', SiteController::class)->middleware($allows('sites:read'));
+
+    Route::get('items', [ItemController::class, 'index'])->middleware($allows('items:read'));
+    Route::get('items/{item}', [ItemController::class, 'show'])->middleware($allows('items:read'));
+    Route::post('items', [ItemController::class, 'store'])->middleware($allows('items:write'));
+    Route::patch('items/{item}', [ItemController::class, 'update'])->middleware($allows('items:write'));
+
+    Route::get('movements', [MovementController::class, 'index'])->middleware($allows('movements:read'));
+    Route::post('movements', [MovementController::class, 'store'])->middleware($allows('movements:write'));
 });
