@@ -32,6 +32,11 @@
         // Sliders: settings an admin adjusts.
         'settings' => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
         'key' => '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+        'star' => '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+        'flag' => '<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
+        'bolt' => '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+        'shield' => '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+        'wrench' => '<path d="M15 4a4 4 0 00-4.6 5.4L4 15.8 6.2 18l6.4-6.4A4 4 0 0018 7l-2.5 2.5-2-2L16 5z"/>',
         'more' =>'<path d="M6 12h.01M12 12h.01M18 12h.01" style="stroke-width: 3"/>',
     ];
     $sizeClass = match ($size) {

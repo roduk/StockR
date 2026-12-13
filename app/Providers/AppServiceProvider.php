@@ -55,6 +55,9 @@ class AppServiceProvider extends ServiceProvider
         Blade::if('barcodes', fn () => Features::barcodes());
         View::composer('*', fn ($view) => $view->with('scanning', Features::barcodes()));
 
+        // @tags ... @endtags: shown only while STOCKR_TAGS is on.
+        Blade::if('tags', fn () => Features::tags());
+
         // Sender name, reply-to address and footer come from the Settings page.
         Event::listen(MessageSending::class, function (MessageSending $event) {
             $from = $event->message->getFrom()[0] ?? null;

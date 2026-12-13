@@ -10,4 +10,10 @@ class Features
     {
         return (bool) config('stockr.barcodes', true);
     }
+
+    /** Tags on items: the Setup list, the tag picker, tag filters and tags in the API. */
+    public static function tags(): bool
+    {
+        return (bool) config('stockr.tags', true);
+    }
 }

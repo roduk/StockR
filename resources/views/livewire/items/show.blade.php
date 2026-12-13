@@ -24,6 +24,15 @@
                 <div class="detail-title">
                     <h1>{{ $item->name }}</h1>
                     <div class="page-meta">{{ collect([$item->sku, $item->subtitle()])->filter()->join(' · ') }}</div>
+                    @tags
+                        @if ($item->tags->isNotEmpty())
+                            <div class="chip-list detail-tags">
+                                @foreach ($item->tags as $tag)
+                                    <a class="chip-link" href="{{ route('items.index', ['tag' => $tag->id]) }}"><x-item-tag :tag="$tag" /></a>
+                                @endforeach
+                            </div>
+                        @endif
+                    @endtags
                 </div>
                 <div class="detail-actions">
                     <span class="tag {{ $here?->statusTag() ?? 'tag-danger' }}">{{ $here?->statusLabel() ?? 'Not stocked here' }}</span>

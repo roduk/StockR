@@ -62,6 +62,7 @@ looks.
 **Items**
 - Item types with custom fields, modelled on HaloPSA: a shared field library, per-type field lists, reusable field groups and show-when rules.
 - Manufacturers, photos (paste straight from the clipboard), generated SKUs, duplicate an item, CSV import and export.
+- Tags on items, each with a colour and an optional icon, to show and filter by.
 - Printable Code 128 labels for items, shelves and containers.
 
 **Cables and optics**

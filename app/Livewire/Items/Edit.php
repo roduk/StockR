@@ -14,8 +14,10 @@ use App\Models\Manufacturer;
 use App\Models\Room;
 use App\Models\Shelf;
 use App\Models\Site;
+use App\Models\Tag;
 use App\Services\StockLedger;
 use App\Support\CustomFieldForm;
+use App\Support\Features;
 use App\Support\Place;
 use App\Support\Settings;
 use App\Support\Sku;
@@ -39,6 +41,7 @@ class Edit extends Component
         'name' => '', 'sku' => '', 'item_type_id' => '', 'manufacturer_id' => '', 'description' => '',
         'tracking' => 'quantity', 'barcode' => '', 'low_stock_at' => '',
         'site_id' => '', 'room_id' => '', 'shelf_id' => '', 'container_id' => '', 'opening' => '0',
+        'tags' => [],
     ];
 
     /** Custom field values keyed by custom field id. */
@@ -70,6 +73,7 @@ class Edit extends Component
                 'room_id' => (string) ($level?->shelf?->room_id ?? $level?->room_id ?? ''),
                 'shelf_id' => (string) ($level?->shelf_id ?? ''),
                 'container_id' => (string) ($level?->container_id ?? ''),
+                'tags' => $this->item->tags()->pluck('tags.id')->map(fn ($id) => (string) $id)->all(),
             ]);
             $this->fields = CustomFieldForm::fromItem($this->item);
 
@@ -215,6 +219,8 @@ class Edit extends Component
             'form.shelf_id' => 'nullable|exists:shelves,id',
             'form.container_id' => 'nullable|exists:containers,id',
             'form.opening' => 'nullable|integer|min:0',
+            'form.tags' => 'array',
+            'form.tags.*' => 'integer|exists:tags,id',
             'uploads.*' => 'image|max:8192',
             ...CustomFieldForm::rules($this->type, $this->fields, $this->item),
         ], [
@@ -242,6 +248,10 @@ class Edit extends Component
                 $item->thumb_label ??= Str::of($data['sku'])->before('-')->limit(6, '')->toString();
             }
             $item->save();
+
+            if (Features::tags()) {
+                $item->setTags(array_map('intval', $data['tags'] ?? []));
+            }
 
             CustomFieldForm::save($item->load('type.fieldList'), $this->fields);
             // Field values are part of what search finds, and they save after the item.
@@ -288,6 +298,7 @@ class Edit extends Component
             'form.name' => 'item name', 'form.sku' => 'SKU', 'form.item_type_id' => 'type', 'form.manufacturer_id' => 'manufacturer',
             'form.description' => 'description', 'form.barcode' => 'barcode', 'form.low_stock_at' => 'low stock level',
             'form.site_id' => 'site', 'form.room_id' => 'room', 'form.shelf_id' => 'shelf', 'form.container_id' => 'container', 'form.opening' => 'opening quantity',
+            'form.tags.*' => 'tag',
             'uploads.*' => 'photo',
         ];
     }
@@ -297,6 +308,7 @@ class Edit extends Component
         return view('livewire.items.edit', [
             'types' => ItemType::orderBy('name')->get(),
             'manufacturers' => Manufacturer::orderBy('name')->get(),
+            'tags' => Features::tags() ? Tag::orderBy('name')->get() : collect(),
             'photos' => $this->item?->photos()->whereNotIn('id', $this->removedPhotos)->get() ?? collect(),
             'nextSku' => Sku::next(),
         ])->title($this->item ? 'Edit '.$this->item->name : 'New item');

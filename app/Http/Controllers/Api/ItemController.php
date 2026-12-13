@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Support\Features;
 use App\Support\Sku;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class ItemController extends Controller
         ]);
 
         // On or after, not after: two items saved in the same second must both be sent.
-        $page = Item::with('stockLevels')
+        $page = Item::with('stockLevels', 'tags')
             ->when($filters['updatedSince'] ?? null, fn ($query, $since) => $query->where('updated_at', '>=', now()->parse($since)))
             ->orderBy('updated_at')
             ->orderBy('id')
@@ -37,7 +38,7 @@ class ItemController extends Controller
 
     public function show(Item $item): JsonResponse
     {
-        return response()->json(['data' => $this->present($item->load('stockLevels'))]);
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))]);
     }
 
     public function store(Request $request): JsonResponse
@@ -46,6 +47,7 @@ class ItemController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'sku' => ['nullable', 'string', 'max:255', Rule::unique('items', 'sku')],
             'description' => ['nullable', 'string', 'max:10000'],
+            ...$this->tagRules(),
         ]);
 
         $item = Item::create([
@@ -55,7 +57,9 @@ class ItemController extends Controller
             'created_by_name' => $request->attributes->get('apiKey')->actorLabel(),
         ]);
 
-        return response()->json(['data' => $this->present($item->load('stockLevels'))], 201);
+        $this->syncTags($item, $data);
+
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))], 201);
     }
 
     public function update(Request $request, Item $item): JsonResponse
@@ -63,11 +67,26 @@ class ItemController extends Controller
         $data = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string', 'max:10000'],
+            ...$this->tagRules(),
         ]);
 
-        $item->update($data);
+        $item->update(collect($data)->except('tags')->all());
+        $this->syncTags($item, $data);
 
-        return response()->json(['data' => $this->present($item->load('stockLevels'))]);
+        return response()->json(['data' => $this->present($item->load('stockLevels', 'tags'))]);
+    }
+
+    /** Tags, when they are on: a list of tag ids that replaces the item's tags. */
+    private function tagRules(): array
+    {
+        return Features::tags() ? ['tags' => ['sometimes', 'array'], 'tags.*' => ['integer', 'distinct', 'exists:tags,id']] : [];
+    }
+
+    private function syncTags(Item $item, array $data): void
+    {
+        if (Features::tags() && array_key_exists('tags', $data)) {
+            $item->setTags($data['tags']);
+        }
     }
 
     private function present(Item $item): array
@@ -79,6 +98,7 @@ class ItemController extends Controller
             'description' => $item->description,
             'updatedAt' => $item->updated_at->toIso8601String(),
             'stock' => $item->stockLevels->map(fn ($level) => ['siteId' => $level->site_id, 'onHand' => (int) $level->on_hand])->values(),
+            ...(Features::tags() ? ['tags' => $item->tags->map->present()->values()] : []),
         ];
     }
 }

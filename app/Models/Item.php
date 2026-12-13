@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,28 @@ class Item extends Model
     public function manufacturer(): BelongsTo
     {
         return $this->belongsTo(Manufacturer::class);
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class)->orderBy('name');
+    }
+
+    /**
+     * Replaces the item's tags. A change counts as a change to the item, so
+     * it shows up for API clients following updatedAt.
+     *
+     * @param  list<int>  $ids
+     */
+    public function setTags(array $ids): void
+    {
+        $changes = $this->tags()->sync($ids);
+
+        if (array_filter($changes)) {
+            $this->touch();
+        }
+
+        $this->unsetRelation('tags');
     }
 
     public function photos(): HasMany
@@ -78,6 +101,7 @@ class Item extends Model
             Movement::whereIn('id', $movements)->update(['reverses_id' => null]);
             Movement::whereIn('id', $movements)->delete();
             $this->stockLevels()->delete();
+            $this->tags()->detach();
             $this->delete();
         });
 
@@ -108,6 +132,8 @@ class Item extends Model
             foreach ($this->fieldValues()->whereNotIn('custom_field_id', $unique)->get() as $value) {
                 $copy->fieldValues()->create(['custom_field_id' => $value->custom_field_id, 'value' => $value->value]);
             }
+
+            $copy->tags()->sync($this->tags()->pluck('tags.id'));
 
             return $copy;
         });

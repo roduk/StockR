@@ -156,7 +156,7 @@ class Show extends Component
     public function render()
     {
         $site = $this->site;
-        $item = $this->item->load(['type.fieldList', 'manufacturer', 'photos', 'fieldValues', 'stockLevels' => fn ($levels) => $levels->with([
+        $item = $this->item->load(['type.fieldList', 'manufacturer', 'photos', 'tags', 'fieldValues', 'stockLevels' => fn ($levels) => $levels->with([
             'site', 'room', 'shelf.room', 'container',
             'places' => fn ($places) => $places->where('on_hand', '>', 0)->with('room', 'shelf.room', 'container'),
         ])]);

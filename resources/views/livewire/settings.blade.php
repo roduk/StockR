@@ -112,6 +112,7 @@
                     <div class="spec">
                         <div class="spec-row"><span>StockR version</span><span class="mono">{{ config('stockr.version') }}</span></div>
                         <div class="spec-row"><span>Barcodes and scanning</span><span>{{ $barcodes ? 'On' : 'Off' }} <span class="mono text-dim">STOCKR_BARCODES</span></span></div>
+                        <div class="spec-row"><span>Tags</span><span>{{ $tags ? 'On' : 'Off' }} <span class="mono text-dim">STOCKR_TAGS</span></span></div>
                         <div class="spec-row"><span>Sign-in</span><span>{{ \App\Auth\AuthMode::ldap() ? 'Directory (LDAP)' : 'StockR accounts' }} <span class="mono text-dim">STOCKR_AUTH</span></span></div>
                     </div>
                 </section>

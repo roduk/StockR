@@ -78,6 +78,7 @@ class Settings extends Component
     {
         return view('livewire.settings', [
             'barcodes' => Features::barcodes(),
+            'tags' => Features::tags(),
             'nextSku' => Sku::next(),
         ]);
     }

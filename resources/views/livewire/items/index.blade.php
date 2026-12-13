@@ -12,7 +12,7 @@
                     <button class="button button-secondary" type="button" wire:click="openImport">Import CSV</button>
                 @endcan
                 @can('export')
-                    <a class="button button-secondary" href="{{ route('exports.items', array_filter(['search' => $search, 'view' => $view, 'type' => $type, 'manufacturer' => $manufacturer])) }}">Export</a>
+                    <a class="button button-secondary" href="{{ route('exports.items', array_filter(['search' => $search, 'view' => $view, 'type' => $type, 'manufacturer' => $manufacturer, 'tag' => $tag])) }}">Export</a>
                 @endcan
                 @can('edit-items')
                     <a class="button button-primary" href="{{ route('items.create') }}"><x-icon name="plus" size="small" />New item</a>
@@ -45,6 +45,18 @@
                 @endforeach
             </x-menu>
 
+            @tags
+                @if ($this->tags->isNotEmpty())
+                    @php($currentTag = $this->tags->firstWhere('id', $tag))
+                    <x-menu :label="'Tag: '.($currentTag?->name ?? 'any')">
+                        <button class="menu-item" type="button" role="menuitemradio" aria-checked="{{ $tag ? 'false' : 'true' }}" wire:click="$set('tag', null)">Any tag</button>
+                        @foreach ($this->tags as $option)
+                            <button class="menu-item" type="button" role="menuitemradio" aria-checked="{{ $tag === $option->id ? 'true' : 'false' }}" wire:click="$set('tag', {{ $option->id }})">{{ $option->name }}</button>
+                        @endforeach
+                    </x-menu>
+                @endif
+            @endtags
+
             @if ($filtered)
                 <button class="button button-ghost button-compact" type="button" wire:click="clearFilters">Clear</button>
             @endif
@@ -76,7 +88,7 @@
             </div>
         @endif
 
-        <div class="loading-row" wire:loading.delay wire:target="search, view, type, manufacturer, sort, gotoPage, nextPage, previousPage">
+        <div class="loading-row" wire:loading.delay wire:target="search, view, type, manufacturer, tag, sort, gotoPage, nextPage, previousPage">
             <span class="loading-note">Updating the list</span>
         </div>
 
@@ -95,7 +107,7 @@
                 </x-state>
             @endif
         @else
-            <div class="table-scroll items-table" wire:loading.attr="aria-busy" wire:target="search, view, type, manufacturer, sort, gotoPage, nextPage, previousPage">
+            <div class="table-scroll items-table" wire:loading.attr="aria-busy" wire:target="search, view, type, manufacturer, tag, sort, gotoPage, nextPage, previousPage">
                 <table class="table table-fixed table-numeric">
                     <thead>
                     <tr>
@@ -123,6 +135,15 @@
                             <td>
                                 <a class="part-name row-link" href="{{ route('items.show', $item) }}">{{ $item->name }}</a>
                                 <div class="part-sub">{{ $item->subtitle() ?: 'No type' }}</div>
+                                @tags
+                                    @if ($item->tags->isNotEmpty())
+                                        <div class="chip-list items-tags">
+                                            @foreach ($item->tags as $itemTag)
+                                                <x-item-tag :tag="$itemTag" />
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                @endtags
                             </td>
                             <td class="text-muted">{{ $item->sku }}</td>
                             <td class="text-muted place-code" title="{{ $level?->code() }}">{{ $level?->code() ?? 'not here' }}</td>

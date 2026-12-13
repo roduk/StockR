@@ -16,7 +16,7 @@ class ScreensTest extends StockTestCase
         $this->actingAs($this->admin());
         $item = $this->item('STO-S96-25');
 
-        foreach (['/', '/items', "/items/{$item->id}", '/items/new', "/items/{$item->id}/edit", '/check-in', '/check-out', '/stock-check', '/movements', '/low-stock', '/locations', '/users', '/api-keys', '/account', '/setup/types', '/setup/fields', '/setup/manufacturers', '/setup/network', '/cables', '/optics', "/labels?items={$item->id}"] as $url) {
+        foreach (['/', '/items', "/items/{$item->id}", '/items/new', "/items/{$item->id}/edit", '/check-in', '/check-out', '/stock-check', '/movements', '/low-stock', '/locations', '/users', '/api-keys', '/account', '/setup/types', '/setup/fields', '/setup/manufacturers', '/setup/tags', '/setup/network', '/cables', '/optics', "/labels?items={$item->id}"] as $url) {
             $this->get($url)->assertOk();
         }
     }

@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function () {
         Route::livewire('/fields', Livewire\Setup\CustomFields::class)->name('fields');
         Route::livewire('/groups', Livewire\Setup\FieldGroups::class)->name('groups');
         Route::livewire('/manufacturers', Livewire\Setup\Manufacturers::class)->name('manufacturers');
+        Route::livewire('/tags', Livewire\Setup\Tags::class)->name('tags');
         Route::livewire('/network', Livewire\Setup\NetworkLists::class)->name('network');
     });
 

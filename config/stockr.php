@@ -20,6 +20,10 @@ return [
     // phone scanner and the barcodes on printed labels; codes can still be typed.
     'barcodes' => (bool) env('STOCKR_BARCODES', true),
 
+    // Tags on items. false hides the Tags list in Setup, the tag picker on
+    // items, tag filters and tags in the API. Tags already set are kept.
+    'tags' => (bool) env('STOCKR_TAGS', true),
+
     // Where passwords are checked: "local" (StockR's own accounts) or "ldap"
     // (your directory; the server is set with LDAP_* in .env, see config/ldap.php).
     'auth' => env('STOCKR_AUTH', 'local'),

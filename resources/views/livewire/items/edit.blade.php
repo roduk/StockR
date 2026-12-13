@@ -82,6 +82,28 @@
                 </div>
             </div>
 
+            @tags
+                <fieldset class="field run-fieldset edit-gap">
+                    <legend class="field-label">Tags</legend>
+                    @if ($tags->isEmpty())
+                        <div class="field-hint">
+                            No tags yet.
+                            @can('configure')<a href="{{ route('setup.tags') }}">Add tags in Setup</a>@endcan
+                        </div>
+                    @else
+                        <div class="tags-choices">
+                            @foreach ($tags as $tag)
+                                <label class="tags-choice" wire:key="tag-choice-{{ $tag->id }}"><input type="checkbox" value="{{ $tag->id }}" wire:model="form.tags"><x-item-tag :tag="$tag" /></label>
+                            @endforeach
+                        </div>
+                        @can('configure')
+                            <div class="field-hint"><a href="{{ route('setup.tags') }}">Manage tags</a></div>
+                        @endcan
+                    @endif
+                    <x-field-error for="form.tags.*" />
+                </fieldset>
+            @endtags
+
             @if ($this->type)
                 <div class="edit-type-fields" aria-labelledby="type-fields-title">
                     <h2 class="eyebrow edit-eyebrow" id="type-fields-title">{{ $this->type->name }} details</h2>

@@ -9,8 +9,10 @@ use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\Manufacturer;
 use App\Models\StockLevel;
+use App\Models\Tag;
 use App\Services\ItemImporter;
 use App\Services\StockLedger;
+use App\Support\Features;
 use App\Support\ItemFilters;
 use App\Support\Place;
 use App\Support\Settings;
@@ -42,6 +44,9 @@ class Index extends Component
     #[Url(except: null)]
     public ?int $manufacturer = null;
 
+    #[Url(except: null)]
+    public ?int $tag = null;
+
     #[Url(except: 'name')]
     public string $sort = 'name';
 
@@ -71,14 +76,14 @@ class Index extends Component
 
     public function updated(string $property): void
     {
-        if (in_array($property, ['search', 'view', 'type', 'manufacturer', 'sort'], true)) {
+        if (in_array($property, ['search', 'view', 'type', 'manufacturer', 'tag', 'sort'], true)) {
             $this->resetPage();
         }
     }
 
     public function clearFilters(): void
     {
-        $this->reset('search', 'view', 'type', 'manufacturer');
+        $this->reset('search', 'view', 'type', 'manufacturer', 'tag');
         $this->resetPage();
     }
 
@@ -181,6 +186,12 @@ class Index extends Component
     }
 
     #[Computed]
+    public function tags()
+    {
+        return Features::tags() ? Tag::orderBy('name')->get() : collect();
+    }
+
+    #[Computed]
     public function storagePoints()
     {
         return $this->site->rooms()->with('shelves.containers')->orderBy('name')->get();
@@ -188,7 +199,7 @@ class Index extends Component
 
     public function query(): Builder
     {
-        return ItemFilters::query($this->site, $this->search, $this->view, $this->type, $this->manufacturer, $this->sort);
+        return ItemFilters::query($this->site, $this->search, $this->view, $this->type, $this->manufacturer, $this->sort, $this->tag);
     }
 
     protected function validationAttributes(): array
@@ -206,7 +217,7 @@ class Index extends Component
             'pageIds' => $items->pluck('id')->all(),
             'skus' => (int) $totals->skus,
             'units' => (int) $totals->units,
-            'filtered' => $this->search !== '' || $this->view !== 'all' || $this->type || $this->manufacturer,
+            'filtered' => $this->search !== '' || $this->view !== 'all' || $this->type || $this->manufacturer || ($this->tag && Features::tags()),
         ]);
     }
 }

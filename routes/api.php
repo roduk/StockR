@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\MovementController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\StatusController;
+use App\Http\Controllers\Api\TagController;
 use App\Http\Middleware\ApiKeyAllows;
 use App\Http\Middleware\AuthenticateApiKey;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,7 @@ Route::prefix('v1')->middleware([AuthenticateApiKey::class, 'throttle:api'])->gr
     Route::get('items/{item}', [ItemController::class, 'show'])->middleware($allows('items:read'));
     Route::post('items', [ItemController::class, 'store'])->middleware($allows('items:write'));
     Route::patch('items/{item}', [ItemController::class, 'update'])->middleware($allows('items:write'));
+    Route::get('tags', TagController::class)->middleware($allows('items:read'));
 
     Route::get('movements', [MovementController::class, 'index'])->middleware($allows('movements:read'));
     Route::post('movements', [MovementController::class, 'store'])->middleware($allows('movements:write'));

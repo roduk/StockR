@@ -18,13 +18,13 @@ class ItemFilters
         'sku' => 'SKU',
     ];
 
-    public static function query(Site $site, string $search = '', string $view = 'all', ?int $type = null, ?int $manufacturer = null, string $sort = 'name'): Builder
+    public static function query(Site $site, string $search = '', string $view = 'all', ?int $type = null, ?int $manufacturer = null, string $sort = 'name', ?int $tag = null): Builder
     {
         $query = Item::query()
             ->matching($search)
             ->leftJoin('stock_levels as level', fn ($join) => $join->on('level.item_id', '=', 'items.id')->where('level.site_id', $site->id))
             ->select('items.*')
-            ->with(['type', 'manufacturer', 'photos', 'stockLevels' => fn ($levels) => $levels->where('site_id', $site->id)->with('room', 'shelf', 'container')]);
+            ->with(['type', 'manufacturer', 'photos', 'tags', 'stockLevels' => fn ($levels) => $levels->where('site_id', $site->id)->with('room', 'shelf', 'container')]);
 
         match ($view) {
             'in-stock' => $query->where('level.on_hand', '>', 0)->whereColumn('level.on_hand', '>', 'level.low_stock_at'),
@@ -39,6 +39,10 @@ class ItemFilters
 
         if ($manufacturer) {
             $query->where('items.manufacturer_id', $manufacturer);
+        }
+
+        if ($tag && Features::tags()) {
+            $query->whereHas('tags', fn ($tags) => $tags->where('tags.id', $tag));
         }
 
         return match ($sort) {

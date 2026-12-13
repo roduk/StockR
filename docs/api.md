@@ -15,7 +15,7 @@ it, so a lost key is deleted and replaced. Deleting a key stops it at once.
 | Permission | Lets the key |
 | --- | --- |
 | `sites:read` | Read sites and their places (`GET /sites`) |
-| `items:read` | Read items and their stock (`GET /items`, `GET /items/{id}`) |
+| `items:read` | Read items, their stock and tags (`GET /items`, `GET /items/{id}`, `GET /tags`) |
 | `items:write` | Create and change items (`POST /items`, `PATCH /items/{id}`) |
 | `movements:read` | Read the Movement Log (`GET /movements`) |
 | `movements:write` | Check stock in and out (`POST /movements`) |
@@ -103,7 +103,8 @@ Items, 100 a page, with stock at each site.
       "name": "1U blanking panel, toolless",
       "description": "Toolless 1U blanking panel, black.",
       "updatedAt": "2026-12-05T22:36:00+00:00",
-      "stock": [ { "siteId": 1, "onHand": 176 } ]
+      "stock": [ { "siteId": 1, "onHand": 176 } ],
+      "tags": [ { "id": 3, "name": "Spares only", "colour": "amber", "icon": "flag" } ]
     }
   ],
   "nextPage": 2
@@ -112,9 +113,20 @@ Items, 100 a page, with stock at each site.
 
 `nextPage` is `null` on the last page.
 
+`tags` is left out when tags are turned off (`STOCKR_TAGS=false`).
+
 ### `GET /items/{id}`
 
 One item, in the same shape.
+
+### `GET /tags`
+
+Every tag, by name, for setting tags on items by id. Returns `404` when tags
+are turned off.
+
+```json
+{ "data": [ { "id": 3, "name": "Spares only", "colour": "amber", "icon": "flag" } ] }
+```
 
 ### `POST /items`
 
@@ -125,10 +137,13 @@ Creates an item. Returns `201` with the item.
 | `name` | Required |
 | `sku` | Optional and must be unique. Left out, StockR generates the next SKU |
 | `description` | Optional |
+| `tags` | Optional. Tag ids from `GET /tags` |
 
 ### `PATCH /items/{id}`
 
-Changes an item's `name` and `description`. Other fields are kept in StockR.
+Changes an item's `name`, `description` and `tags`. Sending `tags` replaces
+the item's tags; `[]` removes them all. Other fields are kept in StockR.
+Changing tags counts as a change to the item, so it shows in `updatedSince`.
 
 ### `GET /movements`
 

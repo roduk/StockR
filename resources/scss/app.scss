@@ -140,6 +140,24 @@ $narrow: 760px;
   --color-text-faint: #5f6979;
   --color-mark-off: #c4ccd8;
 
+  // Item tag colours: a tinted ground and a dark text tone, 5.5:1 or better.
+  --color-chip-grey-ground: #e6e9ee;
+  --color-chip-grey: #3b4350;
+  --color-chip-blue-ground: #dbeafe;
+  --color-chip-blue: #1d4f91;
+  --color-chip-teal-ground: #d3f1ed;
+  --color-chip-teal: #11605a;
+  --color-chip-green-ground: #dcf3e2;
+  --color-chip-green: #1e6a3a;
+  --color-chip-amber-ground: #fbefcc;
+  --color-chip-amber: #765000;
+  --color-chip-orange-ground: #fde4d2;
+  --color-chip-orange: #983f0f;
+  --color-chip-red-ground: #fbe1e1;
+  --color-chip-red: #a52626;
+  --color-chip-purple-ground: #ece3fb;
+  --color-chip-purple: #5b33a1;
+
   --shadow-sm: 0 0 0 1px #d5dbe4;
   --shadow-md: 0 0 0 1px #c4ccd8, 0 6px 18px rgba(16, 24, 40, 0.08);
   --shadow-lg: 0 0 0 1px #b4bcc9, 0 16px 40px rgba(16, 24, 40, 0.14);
@@ -212,6 +230,24 @@ $narrow: 760px;
   --color-text-dim: #97a1b1;
   --color-text-faint: #858fa0;
   --color-mark-off: #3d4450;
+
+  // Item tag colours: a dark tinted ground and a light text tone, 6.5:1 or better.
+  --color-chip-grey-ground: #2c323c;
+  --color-chip-grey: #d0d6df;
+  --color-chip-blue-ground: #1c3352;
+  --color-chip-blue: #a9cdfb;
+  --color-chip-teal-ground: #173a38;
+  --color-chip-teal: #94e0d6;
+  --color-chip-green-ground: #1d3a28;
+  --color-chip-green: #9edcb2;
+  --color-chip-amber-ground: #3b3117;
+  --color-chip-amber: #f0cf7f;
+  --color-chip-orange-ground: #432a1a;
+  --color-chip-orange: #f6b48a;
+  --color-chip-red-ground: #45262a;
+  --color-chip-red: #f3a3a3;
+  --color-chip-purple-ground: #33284a;
+  --color-chip-purple: #cdb6f6;
 
   // Elevation: an edge plus ambient darkness, one step per level
   --shadow-sm: 0 0 0 1px #3d4450;
@@ -1413,6 +1449,63 @@ td.place-code {
   border: 1px solid var(--color-accent);
   color: var(--color-accent);
   padding: 2px 9px;
+}
+
+// Item tags: a name, an optional icon and one of the tag colours, set by
+// data-colour. Kept apart from .tag, which shows states and roles.
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--chip-ground);
+  color: var(--chip-text);
+  --chip-ground: var(--color-chip-grey-ground);
+  --chip-text: var(--color-chip-grey);
+
+  svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+}
+
+@each $colour in grey, blue, teal, green, amber, orange, red, purple {
+  .chip[data-colour="#{$colour}"] {
+    --chip-ground: var(--color-chip-#{$colour}-ground);
+    --chip-text: var(--color-chip-#{$colour});
+  }
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+// A tag that links to the Items list filtered by it.
+.chip-link {
+  display: inline-flex;
+  border-radius: 999px;
+  text-decoration: none;
+
+  &:hover .chip {
+    box-shadow: 0 0 0 1px var(--chip-text);
+  }
+}
+
+// Under the item's name on its page, and in the Items list.
+.detail-tags {
+  margin-top: 8px;
+}
+
+.items-tags {
+  margin-top: 4px;
 }
 
 // Forms ----------------------------------------------------------------------
@@ -4412,6 +4505,71 @@ a.stat-link {
 .field-row-group {
   background: var(--color-raised);
   box-shadow: inset 0 0 0 1px var(--color-accent-800);
+}
+
+// Tags in Setup, and the tag picker on the item form. A choice is a chip
+// with a hidden radio or checkbox; the chosen ones get the accent ring.
+
+.tags-empty {
+  margin-top: 14px;
+}
+
+.tags-table {
+  max-width: min(640px, 100%);
+  margin-top: 14px;
+
+  .column-items {
+    width: 80px;
+  }
+
+  .column-actions {
+    width: 184px;
+  }
+}
+
+.tags-form {
+  gap: 14px;
+
+  .field + .field {
+    margin-top: 0;
+  }
+}
+
+.tags-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tags-choice {
+  display: inline-flex;
+  border-radius: 999px;
+  cursor: pointer;
+
+  input {
+    @include hidden-input;
+  }
+
+  .chip {
+    padding: 4px 11px;
+    box-shadow: 0 0 0 1px var(--color-divider);
+  }
+
+  &:has(input:checked) .chip {
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.tags-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 // Cables and optics ----------------------------------------------------------

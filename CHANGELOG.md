@@ -19,6 +19,14 @@ All notable changes to StockR are listed here. The format follows
   once when it is made; StockR keeps only a hash.
 - `GET /api/v1/status` reports the key's name and permissions, and
   `GET /api/v1/items/{id}` reads one item.
+- Tags on items. Admins and stock managers keep the list at Setup › Tags,
+  each with a colour and an optional icon. Items pick tags on their form,
+  show them on their page and in the Items list, and the list filters by
+  tag. Duplicating an item copies its tags. `STOCKR_TAGS=false` turns tags
+  off everywhere.
+- The API includes each item's tags, sets them with `tags` on
+  `POST /api/v1/items` and `PATCH /api/v1/items/{id}`, and lists them at
+  `GET /api/v1/tags`.
 
 ### Removed
 - The MaintainDC link: the `/api/maintaindc/v1` routes and the
