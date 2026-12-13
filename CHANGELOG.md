@@ -12,6 +12,12 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Resized columns snapped back when the mouse was let go in the Recent
+  movements table on item pages and the Recent changes table on the cable
+  and optic pages; their widths are now kept like every other table's. If
+  the browser refuses to store widths, they are kept until the page is left.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

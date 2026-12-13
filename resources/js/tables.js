@@ -11,7 +11,7 @@
 //   with a visible label and no column-* width.
 // - Resizing: on a .table-fixed table, drag the right edge of a header to
 //   resize its column; double-click the edge to reset it. Widths are kept in
-//   this browser per table, named after the scroller's own class.
+//   this browser per table (see keyOf).
 // - Hover: text cut short with "…" shows in full as a tooltip.
 //
 // Tables marked .table-matrix (grids such as the permissions table) keep
@@ -75,12 +75,23 @@ function label(table) {
 
 // Resizing ------------------------------------------------------------------
 
+// Widths are kept per table under a name taken from its classes: the
+// scroller's *-table class, else another class of the scroller, else the
+// table's own *-table class. If storage refuses, or a table has no such
+// name, they are kept in memory until the page is left, so a column never
+// snaps back when it is let go.
 const keyOf = (table) => {
-    const own = [...table.parentElement.classList].find((name) => name.endsWith('-table'));
+    const scroller = [...table.parentElement.classList].filter((name) => name !== 'table-scroll');
+    const own = scroller.find((name) => name.endsWith('-table'))
+        ?? scroller[0]
+        ?? [...table.classList].find((name) => name.endsWith('-table'));
     return own ? `stockr.columns.${own}` : null;
 };
 
+const memory = new WeakMap();
+
 const saved = (table) => {
+    if (memory.has(table)) return { ...memory.get(table) };
     const key = keyOf(table);
     try {
         return key ? JSON.parse(localStorage.getItem(key)) ?? {} : {};
@@ -90,13 +101,14 @@ const saved = (table) => {
 };
 
 const save = (table, widths) => {
+    memory.set(table, widths);
     const key = keyOf(table);
     if (!key) return;
     try {
         if (Object.keys(widths).length) localStorage.setItem(key, JSON.stringify(widths));
         else localStorage.removeItem(key);
     } catch {
-        // Private windows may refuse storage; the widths just are not kept.
+        // Private windows may refuse storage; memory keeps the widths.
     }
 };
 
