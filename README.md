@@ -55,6 +55,7 @@ looks.
 
 **Stock**
 - Check in, check out and move stock between sites, rooms, shelves and containers.
+- Reserve stock for a job with a note: it stays in stock but cannot be checked out until the reservation is removed.
 - Stock checks: count a shelf, and StockR books the differences.
 - Low stock levels per item, a Low stock page, out of stock emails and a daily summary per site.
 - A full movement log with references, reasons and CSV export. Admins can undo a movement.
@@ -62,6 +63,7 @@ looks.
 **Items**
 - Item types with custom fields, modelled on HaloPSA: a shared field library, per-type field lists, reusable field groups and show-when rules.
 - Manufacturers, photos (paste straight from the clipboard), generated SKUs, duplicate an item, CSV import and export.
+- Tags on items, each with a colour and an optional icon, to show and filter by.
 - Printable Code 128 labels for items, shelves and containers.
 
 **Cables and optics**
@@ -82,7 +84,7 @@ looks.
 - Light and dark themes, a responsive layout for phones, and Ctrl+Enter to save.
 - Unsaved work on long forms is kept in the browser and restored after a refresh.
 - Fast search through Meilisearch, or straight from the database on small installs.
-- A small JSON API for keeping another system's parts and stock in step ([API docs](docs/api.md)).
+- A JSON API for other systems, with keys and per-key permissions managed by admins ([API docs](docs/api.md)).
 
 ## Screenshots
 
@@ -197,7 +199,7 @@ Everything server-side is set in `.env`. The settings people change most:
 Admins change the rest (required references, page size, email footer, invite
 expiry and more) in the app at **Settings**.
 
-The full list, including LDAP, mail and the API key, is in
+The full list, including LDAP and mail, is in
 **[docs/configuration.md](docs/configuration.md)**.
 
 ## Upgrading

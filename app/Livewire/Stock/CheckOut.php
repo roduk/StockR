@@ -19,13 +19,13 @@ class CheckOut extends StockRun
         unset($this->shortfalls);
     }
 
-    /** Lowers a line to what is in the place it comes from. */
+    /** Lowers a line to what is in the place it comes from and not reserved. */
     public function reduce(int $itemId): void
     {
         $line = $this->staged->get($itemId);
 
         if ($line) {
-            $this->setQuantity($itemId, max(0, $line->onHand));
+            $this->setQuantity($itemId, max(0, min($line->onHand, $line->free)));
         }
     }
 
@@ -41,7 +41,7 @@ class CheckOut extends StockRun
     #[Computed]
     public function shortfalls()
     {
-        return $this->staged->filter(fn ($line) => $line->after < 0);
+        return $this->staged->filter(fn ($line) => $line->after < 0 || $line->quantity > $line->free);
     }
 
     public function commitRun(StockLedger $ledger): void
@@ -55,7 +55,7 @@ class CheckOut extends StockRun
         }
 
         if ($this->shortfalls->isNotEmpty()) {
-            $this->addError('lines', 'Some lines ask for more than is in stock. Reduce them first.');
+            $this->addError('lines', 'Some lines ask for more than is in stock or free of reservations. Reduce them first.');
 
             return;
         }

@@ -19,7 +19,7 @@ class ExportController extends Controller
     public function items(Request $request): StreamedResponse
     {
         $site = $request->user()->workingSite();
-        $query = ItemFilters::query($site, (string) $request->query('search', ''), (string) $request->query('view', 'all'), $request->integer('type') ?: null, $request->integer('manufacturer') ?: null)
+        $query = ItemFilters::query($site, (string) $request->query('search', ''), (string) $request->query('view', 'all'), $request->integer('type') ?: null, $request->integer('manufacturer') ?: null, tag: $request->integer('tag') ?: null)
             ->with('fieldValues');
         $fields = CustomField::orderBy('label')->get();
 

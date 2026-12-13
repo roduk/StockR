@@ -31,6 +31,7 @@ Used once, by `php artisan migrate --seed`.
 | --- | --- | --- |
 | `STOCKR_SKU_PREFIX` | `STKR-` | Prefix for generated SKUs (`STKR-00001`). Admins can override it in Settings |
 | `STOCKR_BARCODES` | `true` | `false` turns off barcodes everywhere: the Scan button and camera scanner, scan boxes, barcode fields and the barcodes on printed labels |
+| `STOCKR_TAGS` | `true` | `false` turns off tags: the Tags list in Setup, the tag picker on items, tags on item pages and the Items list, the Tag filter and tags in the API. Tags already set are kept |
 
 ### Search
 
@@ -95,17 +96,13 @@ Run `php artisan config:clear` after switching `STOCKR_AUTH` on a server.
 
 ### API
 
-The JSON API is off until a key is set. See [api.md](api.md).
-
-| Setting | |
-| --- | --- |
-| `STOCKR_MAINTAINDC_KEY` | A long random key, sent by the other system as a bearer token. Generate one with `openssl rand -hex 32` |
-| `STOCKR_MAINTAINDC_USER` | Email of an active StockR user. Stock changes made through the API are recorded under this person |
+API keys are made by admins in the app, at **API keys**, not in `.env`. See
+[api.md](api.md).
 
 ## App settings (Settings page)
 
-Admins edit these at **Settings**. Server settings such as `STOCKR_AUTH` and
-`STOCKR_BARCODES` are shown there too, read-only.
+Admins edit these at **Settings**. Server settings such as `STOCKR_AUTH`,
+`STOCKR_BARCODES` and `STOCKR_TAGS` are shown there too, read-only.
 
 | Setting | Default | |
 | --- | --- | --- |

@@ -6,6 +6,7 @@ use App\Enums\MovementType;
 use App\Mail\OutOfStockMail;
 use App\Models\Item;
 use App\Models\Movement;
+use App\Models\Reservation;
 use App\Models\Site;
 use App\Models\StockLevel;
 use App\Models\StockPlace;
@@ -86,6 +87,8 @@ class StockLedger
                             "lines.{$itemId}" => 'Only '.($place?->on_hand ?? 0)." {$item->name} in stock at ".($place?->code() ?? $site->name).'.',
                         ]);
                     }
+
+                    $this->refuseReserved($level, $line['quantity'], "lines.{$itemId}");
 
                     $place->on_hand -= $line['quantity'];
                     $place->save();
@@ -196,6 +199,11 @@ class StockLedger
                 throw ValidationException::withMessages(['moveForm.to' => 'Choose a different place from the one it is in now.']);
             }
 
+            // Within a site reserved stock may move shelves; it may not leave the site.
+            if ($sourceLevel->site_id !== $toSite->id) {
+                $this->refuseReserved($sourceLevel, $quantity, 'moveForm.quantity');
+            }
+
             // Labels name the site when stock changes site, so both ends read clearly.
             $crossSite = $sourceLevel->site_id !== $toSite->id;
             $fromLabel = ($crossSite ? $sourceLevel->site->name.' › ' : '').$source->code();
@@ -257,6 +265,20 @@ class StockLedger
         DB::transaction(fn () => $movements->each(fn ($movement) => $this->reverse($movement, $user)));
 
         return $movements->count();
+    }
+
+    /** Refuses to take reserved stock out of its site: only what is free can go. */
+    private function refuseReserved(StockLevel $level, int $quantity, string $field): void
+    {
+        $reserved = Reservation::heldAt($level->item_id, $level->site_id);
+
+        if ($reserved > 0 && $quantity > $level->on_hand - $reserved) {
+            $free = max(0, $level->on_hand - $reserved);
+
+            throw ValidationException::withMessages([
+                $field => "{$reserved} {$level->item->name} reserved at {$level->site->name}, so only {$free} free to take. Remove a reservation on the item page to take more.",
+            ]);
+        }
     }
 
     public function levelFor(Item $item, Site $site): StockLevel

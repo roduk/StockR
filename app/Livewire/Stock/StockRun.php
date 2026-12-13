@@ -320,7 +320,7 @@ abstract class StockRun extends Component
     public function staged(): Collection
     {
         $siteId = $this->site->id;
-        $items = Item::with(['photos', 'stockLevels' => fn ($levels) => $levels->where('site_id', $siteId)->with(['places' => fn ($places) => $places->with('room', 'shelf.room', 'container')])])
+        $items = Item::with(['photos', 'reservations' => fn ($held) => $held->where('site_id', $siteId), 'stockLevels' => fn ($levels) => $levels->where('site_id', $siteId)->with(['places' => fn ($places) => $places->with('room', 'shelf.room', 'container')])])
             ->whereIn('id', array_keys($this->lines))
             ->get()
             ->keyBy('id');
@@ -355,6 +355,8 @@ abstract class StockRun extends Component
                     'place' => $place,
                     'quantity' => (int) $quantity,
                     'siteTotal' => $level?->on_hand ?? 0,
+                    'reserved' => $reserved = (int) $item->reservations->sum('quantity'),
+                    'free' => max(0, ($level?->on_hand ?? 0) - $reserved),
                     'onHand' => $there,
                     'after' => $this->direction === 'in' ? $there + $quantity : $there - $quantity,
                 ];

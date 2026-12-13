@@ -12,6 +12,38 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- A general API at `/api/v1`. Admins make API keys on the new API keys page
+  and allow or deny each permission per key (sites, reading and changing
+  items, reading the Movement Log, checking stock in and out). A key is shown
+  once when it is made; StockR keeps only a hash.
+- `GET /api/v1/status` reports the key's name and permissions, and
+  `GET /api/v1/items/{id}` reads one item.
+- Tags on items. Admins and stock managers keep the list at Setup › Tags,
+  each with a colour and an optional icon. Items pick tags on their form,
+  show them on their page and in the Items list, and the list filters by
+  tag. Duplicating an item copies its tags. `STOCKR_TAGS=false` turns tags
+  off everywhere.
+- Stock reservations. Anyone who moves stock can reserve some of an item at
+  a site from the item page, with an optional note, and remove the
+  reservation later. Reserved stock stays in stock but cannot be checked out
+  or moved to another site; the item page, Items list and Check out show how
+  many are reserved and free.
+- The API reads, makes and removes reservations (`GET`, `POST` and
+  `DELETE /api/v1/reservations`) with the new `reservations:read` and
+  `reservations:write` key permissions, and each item's stock per site now
+  includes `reserved` and `free`.
+- The API includes each item's tags, sets them with `tags` on
+  `POST /api/v1/items` and `PATCH /api/v1/items/{id}`, and lists them at
+  `GET /api/v1/tags`.
+
+### Removed
+- The MaintainDC link: the `/api/maintaindc/v1` routes and the
+  `STOCKR_MAINTAINDC_KEY` and `STOCKR_MAINTAINDC_USER` settings. Systems that
+  used it need a key from the API keys page and the `/api/v1` address. Sites
+  and their places moved from `/status` to `GET /api/v1/sites`, and stock
+  changes made through the API are logged under the key's name, not a user.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed

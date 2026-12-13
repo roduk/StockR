@@ -24,6 +24,15 @@
                 <div class="detail-title">
                     <h1>{{ $item->name }}</h1>
                     <div class="page-meta">{{ collect([$item->sku, $item->subtitle()])->filter()->join(' · ') }}</div>
+                    @tags
+                        @if ($item->tags->isNotEmpty())
+                            <div class="chip-list detail-tags">
+                                @foreach ($item->tags as $tag)
+                                    <a class="chip-link" href="{{ route('items.index', ['tag' => $tag->id]) }}"><x-item-tag :tag="$tag" /></a>
+                                @endforeach
+                            </div>
+                        @endif
+                    @endtags
                 </div>
                 <div class="detail-actions">
                     <span class="tag {{ $here?->statusTag() ?? 'tag-danger' }}">{{ $here?->statusLabel() ?? 'Not stocked here' }}</span>
@@ -60,7 +69,8 @@
                             @foreach ($breakdown as $level)
                                 <tbody wire:key="where-{{ $level->id }}">
                                 <tr class="locations-site" id="where-site-{{ $level->site_id }}" @if ($level->site_id === $this->site->id) data-current="true" @endif>
-                                    <th scope="colgroup">{{ $level->site->name }}</th>
+                                    @php($heldHere = $reservations->where('site_id', $level->site_id)->sum('quantity'))
+                                    <th scope="colgroup">{{ $level->site->name }}@if ($heldHere > 0) <span class="reserve-count">· {{ number_format($heldHere) }} reserved, {{ number_format(max(0, $level->on_hand - $heldHere)) }} free</span>@endif</th>
                                     <td class="align-right"><span @class(['in-stock', 'in-stock-zero' => $level->on_hand <= 0, 'in-stock-low' => $level->isLow()])>{{ number_format($level->on_hand) }}</span></td>
                                     <td></td>
                                     @if ($movable->isNotEmpty())<td></td>@endif
@@ -93,6 +103,42 @@
                                 </tr>
                                 </tbody>
                             @endif
+                        </table>
+                    </div>
+                @endif
+            </section>
+
+            <section class="detail-section" aria-labelledby="reservations-title">
+                <div class="section-head">
+                    <h2 class="section-title" id="reservations-title">Reservations</h2>
+                    @can('move-stock')
+                        @if ($this->reservable->isNotEmpty())
+                            <button class="button button-secondary button-small" type="button" wire:click="openReserve">Reserve stock</button>
+                        @endif
+                    @endcan
+                </div>
+                @if ($reservations->isEmpty())
+                    <x-state title="Nothing reserved">Reserve stock to hold it for a job. It stays in stock, but cannot be checked out or moved to another site until the reservation is removed.</x-state>
+                @else
+                    @php($canRelease = auth()->user()->can('move-stock') ? $this->moveSites->pluck('id') : collect())
+                    <div class="table-scroll reserve-table">
+                        <table class="table table-fixed table-numeric">
+                            <thead><tr><th class="align-right column-qty">Qty</th><th class="column-site">Site</th><th data-main>Note</th><th class="column-user">By</th><th class="column-actions"><span class="visually-hidden">Remove</span></th></tr></thead>
+                            <tbody>
+                            @foreach ($reservations as $reservation)
+                                <tr wire:key="reservation-{{ $reservation->id }}">
+                                    <td class="align-right">{{ number_format($reservation->quantity) }}</td>
+                                    <td class="text-muted">{{ $reservation->site->name }}</td>
+                                    <td class="reserve-note">{{ $reservation->note ?? 'No note' }}</td>
+                                    <td class="text-muted" title="{{ $reservation->created_at->format('j M Y H:i') }}">{{ $reservation->actorShortName() }} · {{ $reservation->created_at->format('j M') }}</td>
+                                    <td class="cell-actions">
+                                        @if ($canRelease->contains($reservation->site_id))
+                                            <button class="button button-quiet button-small" type="button" wire:click="releaseReservation({{ $reservation->id }})" data-confirm-title="Remove this reservation?" data-confirm-action="Remove reservation" wire:confirm="Remove the reservation of {{ $reservation->quantity }} at {{ $reservation->site->name }}? The stock becomes free to check out.">Remove</button>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                            </tbody>
                         </table>
                     </div>
                 @endif
@@ -250,6 +296,40 @@
             <x-slot:actions>
                 <button class="button button-secondary" type="button" wire:click="$set('showMove', false)">Cancel</button>
                 <button class="button button-primary" type="button" wire:click="move" wire:loading.attr="disabled" wire:target="move">Move stock</button>
+            </x-slot:actions>
+        </x-dialog>
+    @endcan
+
+    @can('move-stock')
+        <x-dialog model="showReserve" title="Reserve stock" :lead="$item->name.'. Reserved stock stays in stock but cannot be checked out or moved to another site.'">
+            @php($chosen = $this->reservable->first(fn ($row) => (string) $row->site->id === $reserveForm['site']))
+            <div class="stack reserve-form">
+                <div class="field">
+                    <label for="reserve-site">Site</label>
+                    <select class="input" id="reserve-site" wire:model.live="reserveForm.site" @error('reserveForm.site') aria-invalid="true" aria-describedby="reserveForm-site-error" @enderror>
+                        @foreach ($this->reservable as $row)
+                            <option value="{{ $row->site->id }}">{{ $row->site->name }} · {{ number_format($row->free) }} free</option>
+                        @endforeach
+                    </select>
+                    <x-field-error for="reserveForm.site" />
+                </div>
+                <div class="field">
+                    <label for="reserve-quantity">How many</label>
+                    <input class="input move-quantity" id="reserve-quantity" type="number" min="1" @if ($chosen) max="{{ $chosen->free }}" @endif inputmode="numeric" wire:model="reserveForm.quantity" aria-describedby="reserve-quantity-hint @error('reserveForm.quantity') reserveForm-quantity-error @enderror" @error('reserveForm.quantity') aria-invalid="true" @enderror>
+                    @if ($chosen)
+                        <div class="field-hint" id="reserve-quantity-hint">{{ number_format($chosen->free) }} free at {{ $chosen->site->name }}.</div>
+                    @endif
+                    <x-field-error for="reserveForm.quantity" />
+                </div>
+                <div class="field">
+                    <label for="reserve-note">Note <span class="text-faint">optional</span></label>
+                    <textarea class="input" id="reserve-note" rows="2" maxlength="500" wire:model="reserveForm.note" placeholder="Who or what it is held for" @error('reserveForm.note') aria-invalid="true" aria-describedby="reserveForm-note-error" @enderror></textarea>
+                    <x-field-error for="reserveForm.note" />
+                </div>
+            </div>
+            <x-slot:actions>
+                <button class="button button-secondary" type="button" wire:click="$set('showReserve', false)">Cancel</button>
+                <button class="button button-primary" type="button" data-save-shortcut wire:click="reserve" wire:loading.attr="disabled" wire:target="reserve">Reserve</button>
             </x-slot:actions>
         </x-dialog>
     @endcan

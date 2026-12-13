@@ -1,27 +1,24 @@
 <?php
 
-namespace App\Http\Controllers\MaintainDc;
+namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Movement;
 use App\Models\Site;
 use Illuminate\Http\JsonResponse;
 
-/** What MaintainDC needs before it syncs: the sites with their places, and where the movement feed is up to. */
-class StatusController extends Controller
+/** Sites with every place stock can be put, as the tokens check in takes. */
+class SiteController extends Controller
 {
     public function __invoke(): JsonResponse
     {
         $sites = Site::with('rooms.shelves.containers')->orderBy('name')->get()->map(fn (Site $site) => [
             'id' => $site->id,
             'name' => $site->name,
+            'isMobile' => (bool) $site->is_mobile,
             'places' => $this->places($site),
         ]);
 
-        return response()->json([
-            'sites' => $sites,
-            'latestMovementId' => (int) Movement::max('id'),
-        ]);
+        return response()->json(['data' => $sites]);
     }
 
     /** Every place stock can be put at a site, as the tokens StockLedger reads. */

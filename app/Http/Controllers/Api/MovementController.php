@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MaintainDc;
+namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
@@ -12,8 +12,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * The movement feed MaintainDC reads, and the door its own stock changes come
- * in through. Changes go through StockLedger like any other.
+ * The Movement Log as a feed, and stock changes from other systems. Changes
+ * go through StockLedger like any other and are recorded under the key's name.
  */
 class MovementController extends Controller
 {
@@ -34,7 +34,7 @@ class MovementController extends Controller
     }
 
     /**
-     * Applies one stock change from MaintainDC: a positive quantity books stock
+     * Applies one stock change from another system: a positive quantity books stock
      * in, a negative one takes it out. Sending the same externalKey again
      * returns the movement already made, so retries never count twice.
      */
@@ -57,18 +57,19 @@ class MovementController extends Controller
         $site = Site::findOrFail($data['siteId']);
         $item = Item::findOrFail($data['itemId']);
         $quantity = abs($data['quantity']);
-        $reference = $data['reference'] ?? 'MaintainDC';
+        $reference = $data['reference'] ?? null;
         $note = $data['note'] ?? null;
+        $actor = $request->attributes->get('apiKey')->actor();
 
         $movement = $data['quantity'] > 0
-            ? $ledger->checkIn($site, $request->user(), [$item->id => ['quantity' => $quantity, 'place' => $data['place'] ?? null]], $reference, $note)->first()
-            : $ledger->checkOut($site, $request->user(), [$item->id => $quantity], $reference, $note)->first();
+            ? $ledger->checkIn($site, $actor, [$item->id => ['quantity' => $quantity, 'place' => $data['place'] ?? null]], $reference, $note)->first()
+            : $ledger->checkOut($site, $actor, [$item->id => $quantity], $reference, $note)->first();
 
         try {
             $movement->forceFill(['external_key' => $data['externalKey']])->save();
         } catch (UniqueConstraintViolationException) {
             // The same change arrived twice at once and the other request won. Undo ours and answer with theirs.
-            $ledger->reverse($movement, $request->user());
+            $ledger->reverse($movement, $actor);
 
             return response()->json(['data' => $this->present(Movement::where('external_key', $data['externalKey'])->firstOrFail())]);
         }
