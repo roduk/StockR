@@ -57,9 +57,13 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $account = Str::transliterate(Str::lower((string) $request->input(Fortify::username())));
 
-            return Limit::perMinute(5)->by($throttleKey);
+            // The second limit holds even if the address is forged in a forwarded header.
+            return [
+                Limit::perMinute(5)->by($account.'|'.$request->ip()),
+                Limit::perMinute(20)->by('account|'.$account),
+            ];
         });
 
         RateLimiter::for('two-factor', function (Request $request) {

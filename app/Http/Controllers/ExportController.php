@@ -6,6 +6,7 @@ use App\Enums\FieldType;
 use App\Livewire\Movements;
 use App\Models\CustomField;
 use App\Models\Movement;
+use App\Support\Csv;
 use App\Support\ItemFilters;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -83,7 +84,7 @@ class ExportController extends Controller
         return response()->streamDownload(function () use ($header, $rows) {
             $out = fopen('php://output', 'w');
             fputcsv($out, $header);
-            $rows(fn (array $row) => fputcsv($out, $row));
+            $rows(fn (array $row) => fputcsv($out, array_map(Csv::escape(...), $row)));
             fclose($out);
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }

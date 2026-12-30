@@ -8,6 +8,7 @@ use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\Manufacturer;
 use App\Models\User;
+use App\Support\Csv;
 use App\Support\Sku;
 use Illuminate\Support\Str;
 use SplFileObject;
@@ -50,7 +51,7 @@ class ItemImporter
             }
 
             $line = $index + 1;
-            $values = array_map(fn ($value) => is_string($value) ? trim($value) : $value, array_combine($header, array_pad($row, count($header), null)) ?: []);
+            $values = array_map(fn ($value) => is_string($value) ? Csv::unescape(trim($value, " \n\r\0\x0B")) : $value, array_combine($header, array_pad($row, count($header), null)) ?: []);
 
             if (empty($values['name'])) {
                 $result['errors'][] = "Line {$line}: name is required.";

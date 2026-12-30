@@ -12,6 +12,27 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-30
+
+Upgrade soon: this release fixes security problems, including a critical one
+in Livewire. No manual steps beyond the usual upgrade.
+
+### Security
+- Updated Livewire to 4.4.14, which fixes a critical remote code execution
+  problem in paginated screens.
+- Updated Symfony, Guzzle, league/commonmark, Carbon, Nette,
+  egulias/email-validator, pki-framework and es-toolkit to versions without
+  known vulnerabilities.
+- CSV exports no longer let an item name, note or other text run as a formula
+  when the file is opened in a spreadsheet. Such cells get a leading
+  apostrophe, which importing takes off again.
+- Two-factor recovery codes can no longer be shown from a signed-in session
+  without the password check.
+- Changing or resetting a password now signs that account out on every other
+  device.
+- Sign-in attempts are also limited per account, so forging the client
+  address cannot get round the limit.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
@@ -128,7 +149,8 @@ The first public release.
 - JSON API for syncing items and stock with another system
   ([docs/api.md](https://github.com/roduk/StockR/blob/main/docs/api.md)).
 
-[Unreleased]: https://github.com/roduk/StockR/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/roduk/StockR/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/roduk/StockR/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/roduk/StockR/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/roduk/StockR/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/roduk/StockR/compare/v1.0.1...v1.1.0

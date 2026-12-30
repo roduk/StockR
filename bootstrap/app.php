@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [TrackActivity::class]);
+        // A changed or reset password signs the account out everywhere else.
+        $middleware->authenticateSessions();
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->trustProxies(at: [
             '10.0.0.0/8',

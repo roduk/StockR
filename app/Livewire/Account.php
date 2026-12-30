@@ -16,6 +16,7 @@ use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\GenerateNewRecoveryCodes;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -39,6 +40,8 @@ class Account extends Component
 
     public string $code = '';
 
+    /** Only the server may set this: showing recovery codes needs a confirmed password. */
+    #[Locked]
     public bool $showRecovery = false;
 
     public function mount(): void
