@@ -12,6 +12,12 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-30
+
+### Security
+- Updated ws, used only by a development tool, to 8.23.4 for two denial of
+  service advisories. The release archives do not include it.
+
 ## [1.3.0] - 2026-12-30
 
 Upgrade soon: this release fixes security problems, including a critical one
@@ -149,7 +155,8 @@ The first public release.
 - JSON API for syncing items and stock with another system
   ([docs/api.md](https://github.com/roduk/StockR/blob/main/docs/api.md)).
 
-[Unreleased]: https://github.com/roduk/StockR/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/roduk/StockR/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/roduk/StockR/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/roduk/StockR/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/roduk/StockR/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/roduk/StockR/compare/v1.1.0...v1.1.1
