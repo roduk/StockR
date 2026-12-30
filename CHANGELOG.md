@@ -12,6 +12,13 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Updated Livewire to 4.4.14, which fixes a critical remote code execution
+  problem in paginated screens.
+- Updated Symfony, Guzzle, league/commonmark, Carbon, Nette,
+  egulias/email-validator, pki-framework and es-toolkit to versions without
+  known vulnerabilities.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
