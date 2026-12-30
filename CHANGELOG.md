@@ -21,6 +21,8 @@ All notable changes to StockR are listed here. The format follows
 - CSV exports no longer let an item name, note or other text run as a formula
   when the file is opened in a spreadsheet. Such cells get a leading
   apostrophe, which importing takes off again.
+- Two-factor recovery codes can no longer be shown from a signed-in session
+  without the password check.
 
 ## [1.2.0] - 2026-12-13
 

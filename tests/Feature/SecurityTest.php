@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Account;
 use App\Models\Item;
 use App\Services\ItemImporter;
 use App\Support\Csv;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
+use Livewire\Livewire;
 
 class SecurityTest extends StockTestCase
 {
@@ -29,5 +32,12 @@ class SecurityTest extends StockTestCase
         $item = Item::where('sku', 'SEC-1')->firstOrFail();
         $this->assertSame('@home kit', $item->name);
         $this->assertSame("'quoted'", $item->description);
+    }
+
+    public function test_recovery_codes_cannot_be_switched_on_from_the_browser(): void
+    {
+        $this->expectException(CannotUpdateLockedPropertyException::class);
+
+        Livewire::actingAs($this->admin())->test(Account::class)->set('showRecovery', true);
     }
 }
