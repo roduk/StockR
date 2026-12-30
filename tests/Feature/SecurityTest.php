@@ -54,4 +54,17 @@ class SecurityTest extends StockTestCase
 
         $this->get('/account')->assertRedirect(route('login'));
     }
+
+    public function test_forged_addresses_do_not_get_round_the_sign_in_limit(): void
+    {
+        $email = $this->staff()->email;
+        $attempt = fn (int $n) => $this->withServerVariables(['REMOTE_ADDR' => "203.0.113.{$n}"])
+            ->post('/login', ['email' => $email, 'password' => 'wrong']);
+
+        foreach (range(1, 20) as $n) {
+            $this->assertNotSame(429, $attempt($n)->status());
+        }
+
+        $attempt(21)->assertStatus(429);
+    }
 }

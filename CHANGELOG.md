@@ -25,6 +25,8 @@ All notable changes to StockR are listed here. The format follows
   without the password check.
 - Changing or resetting a password now signs that account out on every other
   device.
+- Sign-in attempts are also limited per account, so forging the client
+  address cannot get round the limit.
 
 ## [1.2.0] - 2026-12-13
 
