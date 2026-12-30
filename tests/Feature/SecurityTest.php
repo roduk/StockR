@@ -6,6 +6,7 @@ use App\Livewire\Account;
 use App\Models\Item;
 use App\Services\ItemImporter;
 use App\Support\Csv;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 
@@ -39,5 +40,18 @@ class SecurityTest extends StockTestCase
         $this->expectException(CannotUpdateLockedPropertyException::class);
 
         Livewire::actingAs($this->admin())->test(Account::class)->set('showRecovery', true);
+    }
+
+    public function test_a_changed_password_signs_out_other_sessions(): void
+    {
+        $user = $this->staff();
+
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect();
+        $this->get('/account')->assertOk();
+
+        $user->forceFill(['password' => Hash::make('a different password')])->save();
+        $this->app['auth']->forgetGuards();
+
+        $this->get('/account')->assertRedirect(route('login'));
     }
 }

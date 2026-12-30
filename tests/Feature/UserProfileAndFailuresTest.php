@@ -28,6 +28,8 @@ class UserProfileAndFailuresTest extends StockTestCase
         $this->actingAs($this->manager());
         $this->get(route('users.show', $staff))->assertForbidden();
 
+        // A different person in a fresh session, as after signing in.
+        $this->flushSession();
         $this->actingAs($this->admin());
         $this->get(route('users.show', $staff))->assertOk()->assertSee($staff->name)->assertSee('Recent activity');
         $this->get(route('users'))->assertSee(route('users.show', $staff));

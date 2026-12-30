@@ -23,6 +23,8 @@ All notable changes to StockR are listed here. The format follows
   apostrophe, which importing takes off again.
 - Two-factor recovery codes can no longer be shown from a signed-in session
   without the password check.
+- Changing or resetting a password now signs that account out on every other
+  device.
 
 ## [1.2.0] - 2026-12-13
 
