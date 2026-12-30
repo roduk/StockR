@@ -1,0 +1,33 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Item;
+use App\Services\ItemImporter;
+use App\Support\Csv;
+
+class SecurityTest extends StockTestCase
+{
+    public function test_exported_text_cannot_run_as_a_spreadsheet_formula(): void
+    {
+        Item::orderBy('name')->firstOrFail()->update(['name' => '=HYPERLINK("http://example.com")']);
+
+        $csv = $this->actingAs($this->admin())->get(route('exports.items'))->assertOk()->streamedContent();
+
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->assertSame(['-4', '+2', -4, 'Plain'], array_map(Csv::escape(...), ['-4', '+2', -4, 'Plain']));
+    }
+
+    public function test_an_exported_file_imports_the_original_text_back(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'csv');
+        file_put_contents($path, "name,sku,description\n\"'@home kit\",SEC-1,\"'quoted'\"\n");
+
+        app(ItemImporter::class)->import($path, $this->admin());
+        unlink($path);
+
+        $item = Item::where('sku', 'SEC-1')->firstOrFail();
+        $this->assertSame('@home kit', $item->name);
+        $this->assertSame("'quoted'", $item->description);
+    }
+}

@@ -18,6 +18,9 @@ All notable changes to StockR are listed here. The format follows
 - Updated Symfony, Guzzle, league/commonmark, Carbon, Nette,
   egulias/email-validator, pki-framework and es-toolkit to versions without
   known vulnerabilities.
+- CSV exports no longer let an item name, note or other text run as a formula
+  when the file is opened in a spreadsheet. Such cells get a leading
+  apostrophe, which importing takes off again.
 
 ## [1.2.0] - 2026-12-13
 
