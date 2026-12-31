@@ -64,6 +64,15 @@ class ApiTest extends StockTestCase
         $this->assertNotNull($this->key->fresh()->last_used_at);
     }
 
+    public function test_status_gives_the_latest_movement_to_a_key_that_may_read_them(): void
+    {
+        $this->key->grant(['movements:read']);
+        $latest = (int) Movement::max('id');
+
+        $this->assertGreaterThan(0, $latest);
+        $this->api()->getJson('/api/v1/status')->assertOk()->assertJsonPath('latestMovementId', $latest);
+    }
+
     public function test_a_denied_permission_is_refused(): void
     {
         $this->key->grant(['items:read']);
