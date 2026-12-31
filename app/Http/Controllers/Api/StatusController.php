@@ -21,7 +21,7 @@ class StatusController extends Controller
                 'name' => $key->name,
                 'permissions' => collect(ApiKey::PERMISSIONS)->keys()->mapWithKeys(fn ($permission) => [$permission => $key->allows($permission)]),
             ],
-            'latestMovementId' => $key->allows('movements.read') ? (int) Movement::max('id') : null,
+            'latestMovementId' => $key->allows('movements:read') ? (int) Movement::max('id') : null,
         ]);
     }
 }

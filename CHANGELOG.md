@@ -12,6 +12,10 @@ All notable changes to StockR are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- `GET /api/v1/status` now gives `latestMovementId` to keys that may read
+  movements. It was always null.
+
 ## [1.3.1] - 2026-12-30
 
 ### Security
